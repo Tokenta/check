@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Toggle prompt caching on one sample API response. Reproduce the token cost calculation in your browser or with Tokenta Check for Node.js. No login or API key.">
+<title>Tokenta Check · Calculate cached token costs</title>
+<meta property="og:title" content="One API call. Two prices.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tokenta.github.io/check/cover.jpg">
+<meta property="og:description" content="Try the cache example, then check your API usage in your browser for free.">
+<meta property="og:url" content="https://tokenta.github.io/check/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://tokenta.github.io/check/">
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="inter.woff2" crossorigin>
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<a class="skip" href="#example">Skip to the example</a>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="./" aria-label="Tokenta Check home"><img src="logo.svg" width="152" height="26" alt="Tokenta"></a>
+  <nav aria-label="Project"><a class="hide" href="#example">Try the example</a><a href="https://github.com/Tokenta/check">GitHub ↗</a><a class="lang" href="?lang=zh" lang="zh-Hans" aria-label="中文">中文</a></nav>
+ </div>
+</header>
+<main>
+<section class="wrap hero">
+ <div class="intro">
+  <h1>One API call.<br>Two <span>prices.</span></h1>
+  <p class="lead">Did your cached tokens get the cached rate? Recalculate the cost of a response using your own rates.</p>
+  <div class="actions"><a data-web href="https://tokenta.toni-adreal-5851.chatgpt.site/check?utm_source=github" class="primary">Check a response <span aria-hidden="true">↗</span></a><a class="secondary" href="#example">Try an example</a></div>
+  <p class="safety"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg><span>Free in your browser. No API key.</span></p>
+ </div>
+ <div class="visual" aria-hidden="true">
+  <img src="stack.webp" width="730" height="730" fetchpriority="high" alt="">
+  <div class="chip"><i></i><b>8,000</b> <span>cached tokens</span></div>
+  <div class="amount"><span>Sample estimate</span><b>$0.012</b><div><i></i><i></i><i></i></div></div>
+ </div>
+</section>
+<div class="divider"></div>
+<!-- Film -->
+<section id="example" class="wrap pair">
+ <div>
+  <h2>What changes when the cache rate applies?</h2>
+  <p class="lead">This example has 10,000 input tokens, including 8,000 cache reads, and 500 output tokens. Toggle the discount and compare both totals.</p>
+  <p class="aside">All rates are fictional, in USD per million tokens. Your contract determines whether a discount applies.</p>
+  <a data-web class="link" href="https://tokenta.toni-adreal-5851.chatgpt.site/check?example=billing&amp;utm_source=github">Open the full sample report ↗</a>
+ </div>
+ <div class="calc">
+  <div class="row"><h3>Sample API bill</h3><code>atlas-pro</code></div>
+  <button class="row" role="switch" type="button" aria-checked="true" id="switch"><span>Cache discount</span><i></i></button>
+  <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+  <table>
+   <thead><tr><th>Category</th><th>Tokens × rate</th><th>USD</th></tr></thead>
+   <tbody>
+    <tr><td>Regular input</td><td>2,000 × $2</td><td>$0.004</td></tr>
+    <tr><td>Cache read</td><td id="rate">8,000 × $0.50</td><td id="cache">$0.004</td></tr>
+    <tr><td>Output</td><td>500 × $8</td><td>$0.004</td></tr>
+   </tbody>
+  </table>
+  <div class="row cost" aria-live="polite" aria-atomic="true"><span>Estimated cost</span><strong id="total">$0.012</strong></div>
+ </div>
+</section>
+<section class="offline">
+ <div class="wrap pair">
+  <div>
+   <h2>Check another call offline.</h2>
+   <p class="lead">Save a single HTML file and open it locally. Or run the Node.js script on a redacted usage record.</p>
+   <div class="actions"><a class="primary" download="Tokenta-Check.html" href="Tokenta-Check.html">Save offline calculator ↓</a><a class="link" href="https://github.com/Tokenta/check/releases">All releases ↗</a></div>
+  </div>
+  <div class="term">
+   <div class="row"><span>Node.js 20+</span><button id="copy" type="button">Copy commands</button></div>
+   <pre><code id="commands">git clone https://github.com/Tokenta/check.git
+cd check
+node check.mjs --example</code></pre>
+   <p><span>Estimated USD</span><b>0.012</b></p>
+   <p><span>Billed USD</span><b>0.024</b></p>
+   <p><span>Billed − estimate</span><b>0.012</b></p>
+  </div>
+ </div>
+</section>
+<section class="wrap reading">
+ <h2>Read the numbers.</h2>
+ <details><summary>Why can these two totals both make sense?</summary><p>When all input is billed at $2 per million tokens, the input costs $0.020 and the output adds $0.004. At a cache read rate of $0.50, the same input costs $0.008. Output stays the same. Check the agreement, eligible tokens, rounding and any extra fees with your provider.</p></details>
+ <details><summary>What can I check?</summary><p>Use the final usage records from OpenAI Chat or Responses, Anthropic Messages or Gemini. For text pricing, all records should match one format, one model and the same pricing window. Split mixed tiers, tools and media costs first.</p></details>
+ <details><summary>Can I keep my data local?</summary><p>Yes. Remove keys and personal details first. The offline edition makes no network requests. The web tool analyzes responses on your device. It can count actions without response content, and you can turn those counts off in privacy settings.</p></details>
+ <details><summary>How does the on-device AI help?</summary><p>The full web tool uses small local classifiers to identify possible error messages and match your question to a report explanation. The numbers come from a separate calculation. A label alone cannot verify which model ran.</p></details>
+</section>
+</main>
+<footer><div class="wrap nav"><img src="logo.svg" width="122" height="21" alt="Tokenta"><nav aria-label="Resources"><a id="docs" href="https://github.com/Tokenta/check#readme">Documentation ↗</a><a href="https://github.com/Tokenta/check/issues">Issues ↗</a></nav></div></footer>
+<script src="project.js" defer></script>
+</body>
+</html>
