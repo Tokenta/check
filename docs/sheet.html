@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenta · Offline API cost check</title>
+<style>
+:root{--black:#18201f;--ink:#495654;--green:#006a56;--line:#d9e0dd}
+*{box-sizing:border-box}body{margin:0;background:#f6f8f6;color:var(--black);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em}
+main{max-width:1120px;width:91.5%;margin:auto}header,footer,.row{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}header{padding:32px 0 24px;border-bottom:1px solid var(--line)}header svg{width:145px;height:28px}
+header span{font-size:14px;color:var(--green);font-weight:600}header span:before{content:"";display:inline-block;height:.55em;width:.55em;margin-right:.5em;border-radius:50%;background:#008c70}
+h1,h2,p{margin:0}h1{font-size:clamp(36px,5vw,62px);letter-spacing:-.06em;line-height:1.08;margin:32px 0 14px;font-weight:620}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.04em}p{color:var(--ink)}a,.link{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;align-items:start;gap:22px;margin:26px auto}section,form{border:1px solid #dce1dd;background:white;padding:clamp(18px,2.1vw,28px);border-radius:20px;box-shadow:0 4px 8px #19392d05;min-width:0}
+textarea,input{font:inherit;color:inherit;width:100%;border:1px solid #c6cecb;background:#fcfdfc;border-radius:9px;padding:10px 12px;margin-top:6px;min-width:0}textarea{margin:16px 0 4px;font:14px/1.45 Consolas,"SFMono-Regular",monospace;height:184px;resize:vertical;tab-size:2}
+button{font:inherit;cursor:pointer;color:#fff;background:var(--black);border-radius:10px;border:none;font-weight:600;padding:12px 20px;transition:transform .15s}button:hover{background:var(--green)}button:active{transform:scale(.98)}button.link{padding:5px 0;border:none;background:none;font-size:14px}button.alt{color:var(--black);background:#edf1ef}button:disabled{opacity:.52;cursor:auto}
+:focus-visible{outline:3px solid #00a184;outline-offset:3px}fieldset{padding:0;border:none;margin:20px auto}legend{font-weight:600;font-size:16px;padding:0 0 10px}label,small{display:block;font-size:14px;color:var(--ink)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label:last-child{grid-column:1/-1}input{font-size:16px;color:var(--black)}
+form .row button[type=submit]{flex:1}#problem{margin-top:10px;color:#922b15}#problem:empty{margin:0}
+#report h2{margin-bottom:20px}.price{display:block;color:var(--black);font-size:clamp(31px,4.5vw,56px);line-height:1.2;font-weight:620;letter-spacing:-.06em;overflow-wrap:anywhere}.total{background:#eff8f4;border-radius:14px;padding:20px}
+.chip{color:var(--green);font-size:13px;font-weight:600}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #cddfd8;padding-top:14px;margin-top:14px}.numbers b{font-size:20px;font-weight:600;overflow-wrap:anywhere}
+table{border-collapse:collapse;margin:21px 0 16px;width:100%;font-size:14px;table-layout:fixed;text-align:right;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:9px 0 9px 5px;overflow-wrap:anywhere;vertical-align:top}
+td:first-child,th:first-child{text-align:left;padding-left:0;width:30%}th{font-weight:500;font-size:13px;color:var(--ink)}
+#next{font-size:17px;font-weight:550;letter-spacing:-.02em;color:var(--black);margin:18px 0 10px}.footnote{font-size:14px;margin:12px 0 15px}
+footer{font-size:14px;padding-bottom:38px;color:var(--ink)}#empty{margin:16px 0 0}
+@media(max-width:800px){.grid{grid-template-columns:1fr}header{padding:23px 0 18px}header svg{width:125px}header span{font-size:12px}h1{margin-top:26px}.row{gap:10px}section .row button{padding:12px}td,th{font-size:12px}.fields{gap:9px}#report{scroll-margin:14px}}
+@media print{body{background:white}main{width:96%}.grid{display:block}form,footer,button,main>p,#empty{display:none}header{padding-top:0}h1{font-size:34px}section{box-shadow:none}.total{print-color-adjust:exact}#report{outline:none}}
+</style></head>
+<body><main>
+<header><!--LOGO--><span>Offline calculator</span></header>
+<h1>Check your API bill.</h1>
+<p>Compare text token counts with your own rates. Everything stays on this device.</p>
+<div class="grid">
+<form id="entry" autocomplete="off">
+<div class="row"><h2><label for="raw" style="color:inherit;font:inherit">Usage data</label></h2><button type="button" class="link" id="example">Load example</button></div>
+<textarea id="raw" spellcheck="false" required autocapitalize="off" autocomplete="off" placeholder="Paste redacted JSON, a usage object or JSONL" aria-describedby="limits"></textarea>
+<small id="limits">One model, up to 200 calls or 1 MiB. Remove keys, prompts and personal details first.</small>
+<fieldset><legend>Rates in USD per million tokens</legend>
+<div class="fields">
+<label>Uncached input<input id="input" type="text" inputmode="decimal" maxlength="18" autocomplete="off"></label>
+<label>Output<input id="output" type="text" inputmode="decimal" maxlength="18" autocomplete="off"></label>
+<label>Cache reads<input id="read" type="text" inputmode="decimal" maxlength="18" autocomplete="off"></label>
+<label>Cache writes<input id="write" type="text" inputmode="decimal" maxlength="18" autocomplete="off"></label>
+<label>Total billed for these calls in USD (optional)<input id="billed" type="text" inputmode="decimal" maxlength="23" autocomplete="off"></label>
+</div>
+</fieldset>
+<div class="row"><button type="submit">Calculate estimate</button><button type="reset" class="alt">Clear</button></div>
+<p role="alert" id="problem"></p>
+</form>
+<section id="report" tabindex="-1" aria-label="Results">
+<div class="row"><h2>Cost breakdown</h2><span class="chip" id="kind"></span></div>
+<p id="empty">Enter usage and rates, or load a fictional example to see how cached input changes the estimate.</p>
+<div id="answer" hidden>
+<div class="total"><small>Estimated total</small><b class="price" id="estimate"></b>
+<div class="numbers"><div><small>Amount billed</small><b id="paid"></b></div><div><small>Billed − estimate</small><b id="delta"></b></div></div></div>
+<table><thead><tr><th>Item</th><th>Tokens</th><th>USD / M</th><th>USD</th></tr></thead><tbody id="lines"></tbody></table>
+<small id="alt"></small>
+<p id="next"></p>
+<small id="context"></small>
+<p class="footnote">An estimate using the supplied rates. A difference alone cannot establish an incorrect charge. Check fees, rounding and discount eligibility.</p>
+<div class="row"><button type="button" class="alt" id="save">Save JSON</button><button type="button" class="link" id="print">Print summary</button></div>
+</div>
+</section>
+</div>
+<footer>Tokenta · Text token pricing only. No network connection required.<a href="https://tokenta.toni-adreal-5851.chatgpt.site/?utm_source=github" target="_blank" rel="noopener noreferrer">Open the full web tool ↗</a></footer>
+</main>
+<script>
+"use strict"
+// LOGIC
+const by = s => document.getElementById(s)
+const put = (s, t) => { by(s).textContent = t }
+const price = v => v === null ? "—" : v.startsWith("-") ? "−$" + v.slice(1) : "$" + v
+let saved = null, example = false
+function clearResult() {
+  for(const id of ["estimate","paid","delta","context","next","alt"]) put(id,"")
+  saved = null
+  by("answer").hidden = true
+  by("empty").hidden = false
+  put("problem","")
+  put("kind","")
+  by("lines").replaceChildren()
+}
+function showResult(focus) {
+  clearResult()
+  const rates = {}
+  for (const k of ["input","output","read","write","billed"]) rates[k]=by(k).value
+  try {
+    const result = compare(by("raw").value, rates)
+    put("estimate",price(result.estimateUSD))
+    put("paid",price(result.billedUSD))
+    put("delta",price(result.differenceUSD))
+    put("kind",example ? "Fictional example" : "Local estimate")
+    for (const line of result.lines) {
+      const row = by("lines").insertRow()
+      for (const s of [line.item,line.tokens.toLocaleString("en-US"),line.usdPerMillion,line.usd])
+        row.insertCell().textContent = s
+    }
+    put("context",result.format+" · "+result.calls+(result.calls===1 ? " call" : " calls"))
+    put("next",result.next)
+    put("alt",result.fullRateReadsUSD === null ? "" : "With cache reads at the full input rate, the total would be "+price(result.fullRateReadsUSD)+".")
+    by("empty").hidden = true
+    by("answer").hidden = false
+    saved={fictionalExample:example,...result}
+    if (focus) by("report").focus()
+  } catch(e) { put("problem",e.message) }
+}
+by("example").onclick=()=>{
+  by("entry").reset()
+  example = true
+  by("raw").value=JSON.stringify(demo,null,2)
+  for(const k of Object.keys(demoRates)) by(k).value=demoRates[k]
+  showResult(true)
+}
+by("entry").onreset=()=>{ clearResult(); example=false }
+by("entry").oninput=e=>{
+  clearResult()
+  if (e.target === by("raw") && example) {
+    for(const k of Object.keys(demoRates)) by(k).value=""
+    example=false
+  }
+}
+by("entry").onsubmit=e=>{ e.preventDefault(); showResult(true) }
+by("save").onclick=()=>{
+  if(!saved) return
+  const link=document.createElement("a")
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(saved,null,2)],{type:"application/json"}))
+  link.download="tokenta-cost.json"
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+by("print").onclick=()=>window.print()
+</script>
+</body></html>

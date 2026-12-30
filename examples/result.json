@@ -1,0 +1,29 @@
+{
+  "calls": 1,
+  "format": "Chat",
+  "lines": [
+    {
+      "item": "Uncached input",
+      "tokens": 2000,
+      "usdPerMillion": "2",
+      "usd": "0.004"
+    },
+    {
+      "item": "Cache reads",
+      "tokens": 8000,
+      "usdPerMillion": "0.50",
+      "usd": "0.004"
+    },
+    {
+      "item": "Output",
+      "tokens": 500,
+      "usdPerMillion": "8",
+      "usd": "0.004"
+    }
+  ],
+  "estimateUSD": "0.012",
+  "billedUSD": "0.024",
+  "differenceUSD": "0.012",
+  "fullRateReadsUSD": "0.024",
+  "next": "The charge matches full-price input. Did the cached rate apply to this usage?"
+}

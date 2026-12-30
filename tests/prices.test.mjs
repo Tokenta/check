@@ -1,0 +1,69 @@
+import {test} from "node:test"
+import assert from "node:assert/strict"
+import {spawnSync} from "node:child_process"
+import {compare, demo, demoRates} from "../check.mjs"
+const run = (obj, rates=demoRates) => compare(JSON.stringify(obj), rates)
+const a = {model:"demo", usage:{input_tokens:2000,output_tokens:500,cache_read_input_tokens:8000,cache_creation_input_tokens:0}}
+const g = {modelVersion:"demo",usageMetadata:{promptTokenCount:10000,cachedContentTokenCount:8000,candidatesTokenCount:400,thoughtsTokenCount:100,totalTokenCount:10500}}
+const r = {model:"demo",usage:{input_tokens:10000,input_tokens_details:{cached_tokens:8000},output_tokens:500}}
+const c = {model:"demo",...demo}
+for (const [key,data] of Object.entries({Chat:c,Anthropic:a,Responses:r,Gemini:g})) {
+  test(key + " reproduces the same cache example",()=>{
+    const out=run(data)
+    assert.equal(out.format,key)
+    assert.equal(out.estimateUSD,"0.012")
+    assert.equal(out.billedUSD,"0.024")
+    assert.equal(out.differenceUSD,"0.012")
+    assert.equal(out.fullRateReadsUSD,"0.024")
+    assert.deepEqual(out.lines.map(i=>i.tokens),[2000,8000,500])
+    assert.deepEqual(out.lines.map(i=>i.usd),["0.004","0.004","0.004"])
+    assert.match(out.next,/cached rate/)
+  })
+}
+test("separate cache writes",()=>{
+  const raw={...a.usage,cache_creation_input_tokens:1000,cache_creation:{ephemeral_1h_input_tokens:1000}}
+  assert.equal(run(raw,{...demoRates,write:"4"}).estimateUSD,"0.016")
+})
+test("exact to one trillionth and no insignificant zero loss",()=>{
+  const x=run({input_tokens:1,output_tokens:0},{input:".000001",billed:"0"})
+  assert.equal(x.estimateUSD,"0.000000000001")
+  assert.equal(x.differenceUSD,"-0.000000000001")
+  assert.equal(x.billedUSD,"0.00")
+})
+test("a missing bill is not a zero dollar bill",()=>assert.equal(run(c,{...demoRates,billed:""}).differenceUSD,null))
+test("combine JSONL",()=>{
+  const x=compare([c,c].map(x=>JSON.stringify(x)).join("\n"),demoRates)
+  assert.equal(x.estimateUSD,"0.024")
+  assert.equal(x.differenceUSD,"0.00")
+})
+test("no model, content or identifiers in a saved summary",()=>{
+  const x=run({...c, choices:[{message:{content:"private-value"}}],model:"private-model",id:"request-id"})
+  assert.doesNotMatch(JSON.stringify(x),/private|request-id/)
+})
+test("each item must have counts even at zero rates",()=>assert.throws(()=>run({input_tokens:2},{input:"0",output:"0"})))
+test("rates for unused items are optional",()=>assert.equal(run({input_tokens:2,output_tokens:0},{input:"0"}).estimateUSD,"0.00"))
+test("reference charge can match a lower estimate",()=>assert.equal(run(c,{...demoRates,billed:"0.012"}).differenceUSD,"0.00"))
+for (const [label,bad] of Object.entries({
+  negative:{input_tokens:-1,output_tokens:2}, decimal:{input_tokens:0.5,output_tokens:2},
+  contradictory:{...demo.usage,total_tokens:40}, multiple:[c,{...c,model:"another"}],
+  streams:{...c,object:"chat.completion.chunk"},zero:[], null:null, mixed:[a,g],
+  unknown:[demo,demo], excess:Array(201).fill(a), suspicious:{...c,authorization:"removed"},
+  malformed:{...demo.usage,prompt_tokens_details:"20"},invalid:{...demo.usage,total_tokens:null},
+  cache:{...demo.usage,prompt_tokens:1}, audio:{...demo.usage,completion_tokens_details:{audio_tokens:1}},
+  mismatch:{...demo.usage,prompt_cache_hit_tokens:100}, image:{...g.usageMetadata,promptTokensDetails:[{modality:"IMAGE"}]},
+  duration:{...a.usage,cache_creation_input_tokens:2,cache_creation:{ephemeral_1h_input_tokens:1,ephemeral_5m_input_tokens:1}},
+  tools:{...a.usage,server_tool_use:{web_search_requests:1}}, split:{...a.usage,cache_creation:{ephemeral_5m_input_tokens:3}}
+})) test("refuse "+label,()=>assert.throws(()=>run(bad)))
+for(const b of ["",null,"1e2","0.0000001","-1","12,345"]) test("reject missing or bad read rate "+JSON.stringify(b),()=>assert.throws(()=>run(c,{...demoRates,read:b})))
+test("error does not copy content",()=>assert.throws(()=>compare("private-data{",demoRates),e=>!/private-data/.test(e.message)))
+test("size limit",()=>assert.throws(()=>compare("[]".padEnd(1048577),demoRates)))
+test("CLI errors exit with a nonzero code and no private text",()=>{
+  const bad=spawnSync(process.execPath,["check.mjs","private-name.json"],{encoding:"utf8"})
+  assert.equal(bad.status,2)
+  assert.doesNotMatch(bad.stderr,/private-name/)
+})
+test("CLI JSON",()=>{
+  const p=spawnSync(process.execPath,["check.mjs","--example","--json"],{encoding:"utf8"})
+  assert.equal(p.status,0)
+  assert.deepEqual(JSON.parse(p.stdout),run(c))
+})
