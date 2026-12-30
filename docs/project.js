@@ -85,3 +85,6 @@ film.addEventListener("click",e=>{
 })
 one("#film .link").onclick=()=>film.close()
 one(".exit").onclick=()=>film.close()
+
+if(zh)one("#hd").setAttribute("aria-label","新标签页中打开 1080p 高清演示")
+one("#hd").addEventListener("click",()=>video.pause())

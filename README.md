@@ -2,7 +2,7 @@
 
 **Did your cached tokens get the cached rate?** Compare the text token usage in an API response with your rate card and the charge on your bill.
 
-[**Try the 8,000-token example**](https://tokenta.toni-adreal-5851.chatgpt.site/check?example=billing&utm_source=github) · [Download the offline calculator](https://github.com/Tokenta/check/releases/latest/download/Tokenta-Check.html) · [中文说明](docs/zh.md)
+[**Watch the 40-second demo**](https://tokenta.github.io/check/?utm_source=github#watch) · [Try the 8,000-token example](https://tokenta.toni-adreal-5851.chatgpt.site/check?example=billing&utm_source=github) · [Download the offline calculator](https://github.com/Tokenta/check/releases/latest/download/Tokenta-Check.html) · [中文说明](docs/zh.md)
 
 [![Tokenta Check. Compare API charges in your browser.](docs/cover.jpg)](https://tokenta.toni-adreal-5851.chatgpt.site/?utm_source=github)
 

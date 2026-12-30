@@ -76,3 +76,6 @@ footer{border-top:1px solid var(--line)}footer .nav{padding:2.1rem 0}footer img{
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:550px){.watch{margin-top:.7rem;font-size:.93rem}.movie b{font-size:.78rem}.movie .row{gap:.35rem}}
 @media(orientation:landscape) and (max-height:490px){.movie dialog{width:min(88vw,calc((100dvh - 64px)*1.7777))}.movie .link{display:none}}
+
+.movie .controls{display:flex;gap:.9rem;align-items:center;flex:none}.movie #hd{font-size:.9rem;color:var(--mint)}.movie #hd:hover{color:white}
+@media(max-width:429px){.movie .row{padding:3px 7px 3px 12px}.movie .controls{gap:.36rem}.movie #hd{font-size:.78rem}.movie .exit{width:34px}.movie #filmName{max-width:51%;line-height:1.2}}

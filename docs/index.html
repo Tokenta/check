@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://tokenta.github.io/check/">
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="inter.woff2" crossorigin>
-<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="project.css?v=2">
 </head>
 <body>
 <a class="skip" href="#example">Skip to the example</a>
@@ -32,11 +32,11 @@
   <p class="lead">Did your cached tokens get the cached rate? Recalculate the cost of a response using your own rates.</p>
   <div class="actions"><a data-web href="https://tokenta.toni-adreal-5851.chatgpt.site/check?utm_source=github" class="primary">Check a response <span aria-hidden="true">↗</span></a><a class="secondary" href="#example">Try an example</a></div>
   <p class="safety"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg><span>Free in your browser. No API key.</span></p>
- <div class="movie">
+ <div class="movie" id="watch">
   <button type="button" aria-haspopup="dialog" aria-controls="film" class="watch"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#102a24"/><path d="M13 10L22 16L13 22Z" fill="#88ffcf"/></svg><span class="play">Watch the 40-second demo</span></button>
   <dialog id="film" aria-labelledby="filmName">
-   <div class="row"><b id="filmName">Tokenta · One call, two prices</b><button type="button" class="exit" aria-label="Close">×</button></div>
-   <video controls playsinline preload="none" disablepictureinpicture poster="film.jpg" aria-label="Tokenta Check · English demo" src="tokenta.mp4"><track label="English" kind="captions" src="en.vtt" srclang="en"></video>
+   <div class="row"><b id="filmName">Tokenta · One call, two prices</b><div class="controls"><a id="hd" href="tokenta.mp4" target="_blank" rel="noopener" aria-label="Open the 1080p video in a new tab">1080p ↗</a><button type="button" class="exit" aria-label="Close">×</button></div></div>
+   <video controls playsinline preload="none" disablepictureinpicture poster="film.jpg" aria-label="Tokenta Check · English demo" src="preview.mp4"><track label="English" kind="captions" src="en.vtt" srclang="en"></video>
    <a href="#example" class="link">Try the example ↓</a>
   </dialog>
  </div>
@@ -97,6 +97,6 @@ node check.mjs --example</code></pre>
 </section>
 </main>
 <footer><div class="wrap nav"><img src="logo.svg" width="122" height="21" alt="Tokenta"><nav aria-label="Resources"><a id="docs" href="https://github.com/Tokenta/check#readme">Documentation ↗</a><a href="https://github.com/Tokenta/check/issues">Issues ↗</a></nav></div></footer>
-<script src="project.js" defer></script>
+<script src="project.js?v=2" defer></script>
 </body>
 </html>
