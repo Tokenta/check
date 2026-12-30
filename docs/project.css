@@ -68,3 +68,11 @@ footer{border-top:1px solid var(--line)}footer .nav{padding:2.1rem 0}footer img{
 @media(max-width:480px){.wrap{width:89.6%}header .brand img{width:7.2rem}.hero{padding:2.8rem 0 1.8rem}h1{font-size:clamp(3.12rem,13.1vw,4.25rem)}.lead{margin-top:1.12rem}.visual{font-size:.81rem}.amount,.chip{border-radius:11px}.actions{gap:.68rem}.intro .actions{margin-top:1.4rem}.primary,.secondary{font-size:.9rem;min-height:3rem;gap:.32rem;padding:.74rem .91rem}table td,th{font-size:.82rem}.term{padding:1.18rem}.term code{font-size:.81rem}footer .nav{align-items:flex-start;gap:1.55rem;flex-direction:column}.calc{padding:1.2rem}h2{font-size:2.3rem}.term .row,.term button{font-size:.86rem}}
 @media(max-width:375px){.intro .actions>*{width:100%}.visual{font-size:.69rem}h3{font-size:1.1rem}.calc{padding:.91rem}table td,th{font-size:.72rem}.cost strong{font-size:1.9rem}.safety{font-size:.84rem}}
 @media(prefers-reduced-motion:reduce){*,html{animation:none!important;transition:none!important;scroll-behavior:auto}}
+
+.watch{margin-top:1.5rem;font-size:1rem;font-weight:570;letter-spacing:-.017em;display:inline-flex;align-items:center;gap:.67rem;color:var(--green);min-height:44px}.watch svg{width:30px;height:30px;transition:transform .16s}.watch:hover svg{transform:scale(1.08)}.watch:hover .play{text-decoration:underline;text-underline-offset:4px}
+.movie dialog{background:#0f1b18;width:min(93vw,1150px,calc((100dvh - 133px) * 1.7777));color:#f5fffa;padding:0;border:1px solid #234538;border-radius:19px;overflow:hidden;box-shadow:0 25px 96px #0006;max-height:97dvh}
+.movie .row{padding:.3rem .66rem .3rem 1.2rem}.movie b{font-size:.95rem;font-weight:520}.movie .exit{font-size:1.7rem;width:44px;height:44px;line-height:40px;border-radius:10px}.movie .exit:hover{background:#ffffff20}
+.movie video{display:block;aspect-ratio:16/9;width:100%;background:#121918}.movie .link{display:inline-block;margin:.81rem 1.2rem;color:var(--mint)}.movie dialog::backdrop{background:#001510ab;backdrop-filter:blur(9px)}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:550px){.watch{margin-top:.7rem;font-size:.93rem}.movie b{font-size:.78rem}.movie .row{gap:.35rem}}
+@media(orientation:landscape) and (max-height:490px){.movie dialog{width:min(88vw,calc((100dvh - 64px)*1.7777))}.movie .link{display:none}}

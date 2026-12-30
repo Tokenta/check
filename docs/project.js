@@ -65,3 +65,23 @@ one("#copy").onclick=async()=>{
  }
  setTimeout(()=>one("#copy").textContent=zh?"复制命令":"Copy commands",2400)
 }
+
+const film=one("#film")
+if (zh) {
+ one("#filmName").textContent="Tokenta · 同一次调用，两种价格"
+ one(".exit").setAttribute("aria-label","关闭")
+ one(".movie .link").textContent="试用示例 ↓"
+} else one(".movie .link").textContent="Try the example ↓"
+const video=film.querySelector("video")
+one(".watch").onclick=()=>{
+ film.showModal()
+ video.play().catch(()=>{})
+}
+film.addEventListener("close",()=>{video.pause()})
+film.addEventListener("click",e=>{
+ if(e.target!==film)return
+ const r=film.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)film.close()
+})
+one("#film .link").onclick=()=>film.close()
+one(".exit").onclick=()=>film.close()
