@@ -18,8 +18,13 @@ function count(v, fallback) {
 function readUsage(entry) {
   if (!object(entry)) fail("Expected one JSON response or usage object per entry.")
   const r = object(entry.response) ? entry.response : entry
+  if (own(r,"usageMetadata") && own(r,"usage")) fail("Two sets of usage totals in one record.")
+  if (own(r,"model") && own(r,"modelVersion") && r.model !== r.modelVersion)
+    fail("Two different returned model labels. Confirm your rate card first.")
   const u = r.usageMetadata ?? r.usage ?? r
   if (!object(u)) fail("Expected a usage object.")
+  if ([r.service_tier,u.service_tier,u.traffic_type].some(t=>["flex","priority","batch","scale"].includes(String(t).toLowerCase())))
+    fail("This service tier requires its own calculation.")
   const gem = own(u, "promptTokenCount")
   const chat = own(u, "prompt_tokens")
   const separate = own(u, "input_tokens")
@@ -30,6 +35,14 @@ function readUsage(entry) {
   const anthropic = separate && (r.type === "message" || own(u,"cache_read_input_tokens") || own(u,"cache_creation_input_tokens") || own(u,"cache_creation"))
   const d = (chat ? u.prompt_tokens_details : u.input_tokens_details) ?? {}
   const o = (chat ? u.completion_tokens_details : u.output_tokens_details) ?? {}
+  if (chat && (own(u,"input_tokens_details") || ["cache_read_input_tokens","cache_creation_input_tokens","cache_creation"].some(k=>own(u,k))) ||
+      separate && own(u,"prompt_tokens_details") || gem && (own(u,"input_tokens_details") || own(u,"prompt_tokens_details")))
+    fail("Use the cache fields from a single provider format.")
+  if (gem && r.candidates?.some?.(c=>c.content?.parts?.some?.(p=>p.inlineData||p.fileData)) ||
+      r.choices?.some?.(c=>c.message?.audio) || r.output?.some?.(o=>o.type==="image_generation_call"))
+    fail("Separate media and non-text charges first.")
+  if (["prompt_tokens_details","input_tokens_details","completion_tokens_details","output_tokens_details"].some(k=>own(u,k)&&!object(u[k])))
+    fail("Token details must be an object.")
   const unsupported = [d.audio_tokens, d.image_tokens, d.video_tokens, o.audio_tokens,
     o.image_tokens, o.video_tokens, u.toolUsePromptTokenCount, ...Object.values(u.server_tool_use ?? {})]
   const tokens = [u.promptTokensDetails, u.candidatesTokensDetails, u.cacheTokensDetails].flat()
@@ -43,27 +56,59 @@ function readUsage(entry) {
   const regularOrTotal = count(gem ? u.promptTokenCount : chat ? u.prompt_tokens : u.input_tokens)
   const cached = count(gem ? u.cachedContentTokenCount : anthropic ? u.cache_read_input_tokens :
     d.cached_tokens !== undefined ? d.cached_tokens : u.prompt_cache_hit_tokens, 0)
-  const written = count(anthropic ? u.cache_creation_input_tokens : d.cache_write_tokens, 0)
+  const lifetime = d.cache_write_tokens_details
+  if (own(d,"cache_write_tokens_details") && (!object(lifetime)||anthropic||gem||
+      Object.keys(lifetime).some(k=>!["ttl_30m_tokens","ttl_12h_tokens"].includes(k))))
+    fail("Unrecognized cache-write duration.")
+  const fast = count(lifetime?.ttl_30m_tokens,0)
+  const slow = count(lifetime?.ttl_12h_tokens,0)
+  if (fast && slow) fail("Separate cache-write durations before pricing.")
+  const written = count(anthropic ? u.cache_creation_input_tokens : d.cache_write_tokens, fast+slow)
+  if (lifetime && fast+slow!==written) fail("Cache-write subtotals do not add up.")
+  let tier=written ? (fast?"30m":slow?"12h":"unspecified") : ""
   const fresh = regularOrTotal - (anthropic ? 0 : cached + written)
   const out = count(gem ? u.candidatesTokenCount : chat ? u.completion_tokens : u.output_tokens) +
     (gem ? count(u.thoughtsTokenCount, 0) : 0)
   const split = u.cache_creation
   if (split != null) {
-    if (!object(split)) fail("Invalid cache-write breakdown.")
+    if (!object(split) || Object.keys(split).some(k=>!["ephemeral_1h_input_tokens","ephemeral_5m_input_tokens"].includes(k))) fail("Invalid cache-write breakdown.")
     const a = count(split.ephemeral_1h_input_tokens, 0)
     const b = count(split.ephemeral_5m_input_tokens, 0)
     if (a && b) fail("Check the two cache-write durations separately.")
+    if (a||b) tier=a?"1h":"5m"
     if (a + b !== written) fail("Confirm the total cache-write count.")
   }
+  if (o.reasoning_tokens!==undefined && count(o.reasoning_tokens)>out) fail("Reasoning tokens exceed output.")
   const total = gem ? u.totalTokenCount : u.total_tokens
   if (fresh < 0 || (total !== undefined && count(total) !== fresh + cached + written + out) ||
       (chat && own(u,"prompt_cache_hit_tokens") && count(u.prompt_cache_hit_tokens) !== cached) ||
       (chat && own(u,"prompt_cache_miss_tokens") && count(u.prompt_cache_miss_tokens) !== fresh))
     fail("Token counts disagree. Confirm the cache split and reported total.")
   return {
-    usage: {input:fresh, read:cached, write:written, output:out},
+    tier, usage: {input:fresh, read:cached, write:written, output:out},
     format: gem ? "Gemini" : chat ? "Chat" : anthropic ? "Anthropic" : "Responses",
     model: r.modelVersion ?? r.model ?? ""
+  }
+}
+// Check names after JSON parsing. Duplicate fields are inherently ambiguous.
+// Bound nesting and refuse escaped credential field names before any export.
+function checkNames(s){
+  const keys=[]
+  for(let i=0;i<s.length;i++){
+    if(s[i]==="{"){if(keys.length>=96)fail("Too many nested objects.");keys.push(new Set());continue}
+    if(s[i]==="}"){keys.pop();continue}
+    if(s[i]!=='"')continue
+    const a=i
+    while(++i<s.length){if(s[i]==="\\")i++;else if(s[i]==='"')break}
+    let p=i+1;while(p<s.length && /\s/.test(s[p]))p++
+    const value=JSON.parse(s.slice(a,i+1))
+    if(s[p]!==":" || !keys.length){
+      if(/(?:\bsk-[\w-]{15,}|\bBearer\s+[\w.-]{12,}|\bAIza[\w-]{28,})/i.test(value))fail("Remove credentials before comparing.")
+      continue
+    }
+    if(/^(?:api[-_]?key|authorization|x-api-key|access_token|secret|password|private_key|refresh_token|client_secret|x-goog-api-key)$/i.test(value))fail("Remove credentials before comparing.")
+    if(keys.at(-1).has(value))fail("Duplicate JSON field. Check the original record.")
+    keys.at(-1).add(value)
   }
 }
 function parseUsage(text) {
@@ -77,12 +122,16 @@ function parseUsage(text) {
     try { entries = text.trim().split(/\r?\n/).filter(l => l.trim()).map(l => JSON.parse(l)) }
     catch { fail("Invalid JSON or JSONL. Check commas and quotation marks.") }
   }
+  checkNames(text)
   const list = Array.isArray(entries) ? entries : [entries]
   if (!list.length || list.length > 200) fail("Use 1–200 final responses.")
   const rows = list.map(readUsage)
   if (rows.length > 1 && (rows.some(r => typeof r.model !== "string" || !r.model.trim()) ||
       new Set(rows.map(r => r.model)).size !== 1 || new Set(rows.map(r => r.format)).size !== 1))
     fail("Batches need one format and the same explicit model on every response.")
+  const tiers=rows.map(r=>r.tier).filter(Boolean)
+  if (new Set(tiers).size>1 || (tiers.length>1 && tiers.includes("unspecified")))
+    fail("Confirm all cache writes use the same duration.")
   return rows
 }
 function scaled(value, digits, name) {

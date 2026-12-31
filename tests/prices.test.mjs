@@ -67,3 +67,27 @@ test("CLI JSON",()=>{
   assert.equal(p.status,0)
   assert.deepEqual(JSON.parse(p.stdout),run(c))
 })
+
+test("30 minute writes once",()=>{
+ const s=run({input_tokens:1000,input_tokens_details:{cache_write_tokens_details:{ttl_30m_tokens:800}},output_tokens:0},{input:"2",write:"3"})
+ assert.equal(s.estimateUSD,"0.0028")
+})
+test("duplicate fields including escaped names",()=>{
+ assert.throws(()=>compare('{"input_tokens":2,"input_\\u0074okens":3,"output_tokens":0}',demoRates),/Duplicate/)
+})
+test("escaped keys",()=>{
+ assert.throws(()=>compare('{"input_tokens":2,"api_\\u006bey":"sensitive","output_tokens":0}',demoRates),/credentials/)
+})
+const life=(a,b)=>({model:"test",usage:{input_tokens:1000,input_tokens_details:{cache_write_tokens_details:{ttl_30m_tokens:a,ttl_12h_tokens:b}},output_tokens:50}})
+for(const [name,v] of Object.entries({
+ "multiple TTLs":life(2,8),"mixed tier batch":[life(0,900),life(20,0)],
+ "unknown tier":{input_tokens:10,output_tokens:1,input_tokens_details:{cache_write_tokens_details:{unknown:2}}},
+ "reasoning exceeds output":{input_tokens:10,output_tokens:1,output_tokens_details:{reasoning_tokens:2}},
+ "two usage formats":{...c,...g},"model name conflict":{...c,modelVersion:"other"},
+ "priority":{...c,service_tier:"priority"},"batch pricing":{...c,service_tier:"batch"},
+ "nested null":{...demo.usage,prompt_tokens_details:null},
+ "response media":{...c,choices:[{message:{audio:{id:"unpriced"}}}]},
+ "two read types":{...c.usage,cache_read_input_tokens:22},
+ "two detail fields":{...c.usage,input_tokens_details:{cached_tokens:0}},
+ "Gemini image":{...g,candidates:[{content:{parts:[{inlineData:{mimeType:"image/png"}}]}}]}
+}))test("decline "+name,()=>assert.throws(()=>run(v,{...demoRates,write:"2.50"})))

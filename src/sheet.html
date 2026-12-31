@@ -6,20 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tokenta · Offline API cost check</title>
 <style>
-:root{--black:#18201f;--ink:#495654;--green:#006a56;--line:#d9e0dd}
-*{box-sizing:border-box}body{margin:0;background:#f6f8f6;color:var(--black);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em}
+:root{--black:#18191c;--ink:#484c56;--silver:#323238;--line:#d9dce3}
+*{box-sizing:border-box}body{margin:0;background:#f4f4f6;color:var(--black);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em}
 main{max-width:1120px;width:91.5%;margin:auto}header,footer,.row{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}header{padding:32px 0 24px;border-bottom:1px solid var(--line)}header svg{width:145px;height:28px}
-header span{font-size:14px;color:var(--green);font-weight:600}header span:before{content:"";display:inline-block;height:.55em;width:.55em;margin-right:.5em;border-radius:50%;background:#008c70}
+header span{font-size:14px;color:var(--silver);font-weight:600}header span:before{content:"";display:inline-block;height:.55em;width:.55em;margin-right:.5em;border-radius:50%;background:#c2c5cb}
 h1,h2,p{margin:0}h1{font-size:clamp(36px,5vw,62px);letter-spacing:-.06em;line-height:1.08;margin:32px 0 14px;font-weight:620}
-h2{font-size:21px;line-height:1.2;letter-spacing:-.04em}p{color:var(--ink)}a,.link{color:var(--green);text-decoration:underline;text-underline-offset:3px}
-.grid{display:grid;grid-template-columns:1.04fr 1fr;align-items:start;gap:22px;margin:26px auto}section,form{border:1px solid #dce1dd;background:white;padding:clamp(18px,2.1vw,28px);border-radius:20px;box-shadow:0 4px 8px #19392d05;min-width:0}
-textarea,input{font:inherit;color:inherit;width:100%;border:1px solid #c6cecb;background:#fcfdfc;border-radius:9px;padding:10px 12px;margin-top:6px;min-width:0}textarea{margin:16px 0 4px;font:14px/1.45 Consolas,"SFMono-Regular",monospace;height:184px;resize:vertical;tab-size:2}
-button{font:inherit;cursor:pointer;color:#fff;background:var(--black);border-radius:10px;border:none;font-weight:600;padding:12px 20px;transition:transform .15s}button:hover{background:var(--green)}button:active{transform:scale(.98)}button.link{padding:5px 0;border:none;background:none;font-size:14px}button.alt{color:var(--black);background:#edf1ef}button:disabled{opacity:.52;cursor:auto}
-:focus-visible{outline:3px solid #00a184;outline-offset:3px}fieldset{padding:0;border:none;margin:20px auto}legend{font-weight:600;font-size:16px;padding:0 0 10px}label,small{display:block;font-size:14px;color:var(--ink)}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.04em}p{color:var(--ink)}a,.link{color:var(--silver);text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;align-items:start;gap:22px;margin:26px auto}section,form{border:1px solid #dcdce1;background:white;padding:clamp(18px,2.1vw,28px);border-radius:20px;box-shadow:0 4px 8px #15161605;min-width:0}
+textarea,input{font:inherit;color:inherit;width:100%;border:1px solid #c6c8ce;background:#fcfcfd;border-radius:9px;padding:10px 12px;margin-top:6px;min-width:0}textarea{margin:16px 0 4px;font:14px/1.45 Consolas,"SFMono-Regular",monospace;height:184px;resize:vertical;tab-size:2}
+button{font:inherit;cursor:pointer;color:#fff;background:var(--black);border-radius:10px;border:none;font-weight:600;padding:12px 20px;transition:transform .15s}button:hover{background:var(--silver)}button:active{transform:scale(.98)}button.link{padding:5px 0;border:none;background:none;font-size:14px}button.alt{color:var(--black);background:#eeeff2}button:disabled{opacity:.52;cursor:auto}
+:focus-visible{outline:3px solid #9ba8cc;outline-offset:3px}fieldset{padding:0;border:none;margin:20px auto}legend{font-weight:600;font-size:16px;padding:0 0 10px}label,small{display:block;font-size:14px;color:var(--ink)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label:last-child{grid-column:1/-1}input{font-size:16px;color:var(--black)}
 form .row button[type=submit]{flex:1}#problem{margin-top:10px;color:#922b15}#problem:empty{margin:0}
-#report h2{margin-bottom:20px}.price{display:block;color:var(--black);font-size:clamp(31px,4.5vw,56px);line-height:1.2;font-weight:620;letter-spacing:-.06em;overflow-wrap:anywhere}.total{background:#eff8f4;border-radius:14px;padding:20px}
-.chip{color:var(--green);font-size:13px;font-weight:600}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #cddfd8;padding-top:14px;margin-top:14px}.numbers b{font-size:20px;font-weight:600;overflow-wrap:anywhere}
+#report h2{margin-bottom:20px}.price{display:block;color:var(--black);font-size:clamp(31px,4.5vw,56px);line-height:1.2;font-weight:620;letter-spacing:-.06em;overflow-wrap:anywhere}.total{background:#f3f4f8;border-radius:14px;padding:20px}
+.chip{color:var(--silver);font-size:13px;font-weight:600}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #cfd1d7;padding-top:14px;margin-top:14px}.numbers b{font-size:20px;font-weight:600;overflow-wrap:anywhere}
 table{border-collapse:collapse;margin:21px 0 16px;width:100%;font-size:14px;table-layout:fixed;text-align:right;font-variant-numeric:tabular-nums}
 td,th{border-bottom:1px solid var(--line);padding:9px 0 9px 5px;overflow-wrap:anywhere;vertical-align:top}
 td:first-child,th:first-child{text-align:left;padding-left:0;width:30%}th{font-weight:500;font-size:13px;color:var(--ink)}
@@ -27,10 +27,39 @@ td:first-child,th:first-child{text-align:left;padding-left:0;width:30%}th{font-w
 footer{font-size:14px;padding-bottom:38px;color:var(--ink)}#empty{margin:16px 0 0}
 @media(max-width:800px){.grid{grid-template-columns:1fr}header{padding:23px 0 18px}header svg{width:125px}header span{font-size:12px}h1{margin-top:26px}.row{gap:10px}section .row button{padding:12px}td,th{font-size:12px}.fields{gap:9px}#report{scroll-margin:14px}}
 @media print{body{background:white}main{width:96%}.grid{display:block}form,footer,button,main>p,#empty{display:none}header{padding-top:0}h1{font-size:34px}section{box-shadow:none}.total{print-color-adjust:exact}#report{outline:none}}
+@media screen{
+:root{color-scheme:dark;--black:#f2f3f7;--ink:#b6b8c1;--silver:#dadce4;--line:#313337}
+body{background:radial-gradient(75% 67% at 78% 0,#252629 0%,transparent 80%),linear-gradient(146deg,#0a0a0e,#121315 58%,#08090c);min-height:100vh}
+header svg{filter:brightness(0) invert(1)}
+header span{text-transform:uppercase;letter-spacing:.08em;font:12px/1.45 Consolas,monospace;color:#ddd}
+h1{font-weight:500}h1 i{font-family:Georgia,serif;letter-spacing:-.06em;font-weight:400;color:#c4c5cb}
+section,form{background:linear-gradient(150deg,#17191beb,#101114ed);border-color:#2e3035;border-radius:15px;box-shadow:0 20px 50px #0002}
+textarea,input{background:#090a0d;border-color:#393c41;border-radius:7px;transition:background .2s,border-color .2s}
+input:focus,textarea:focus{background:#121317;border-color:#687078}
+button{color:#0e0e10;background:linear-gradient(175deg,#f5f5f6,#babcc5);font-size:.94rem;font-weight:600}
+button:hover{background:#f8f9fb}
+button.alt{background:#26272d;border:1px solid var(--line)}
+button.alt:hover{background:#33343b}
+button.link{color:#d9dbe7;background:transparent}
+button.link:hover{color:#fff}
+#problem{color:#ffbfad}
+.total{background:linear-gradient(127deg,#e4e6ea,#fafafa 54%,#c5c7cf);color:#16171b;border-radius:10px}
+.total .price{color:#0c0d0f;letter-spacing:-.05em;font-weight:500}
+.total small{color:#3a3b41}.numbers{border-color:#b4b7bc}
+#empty{background:linear-gradient(25deg,#1a1b20,#21242a);padding:1.1rem;border-radius:8px;border:1px solid #34363c}
+#report:focus{outline-offset:6px;outline-width:1px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes unfold{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:none}}
+.grid>*{animation:unfold .65s cubic-bezier(.2,.8,.3,1) backwards}#report{animation-delay:.09s}
+#answer:not([hidden])>*{animation:unfold .5s cubic-bezier(.16,1,.3,1) backwards}
+#answer:not([hidden]) table{animation-delay:.07s}
+#answer:not([hidden]) #next{animation-delay:.12s}
+}
 </style></head>
 <body><main>
 <header><!--LOGO--><span>Offline calculator</span></header>
-<h1>Check your API bill.</h1>
+<h1>Check your <i>API bill.</i></h1>
 <p>Compare text token counts with your own rates. Everything stays on this device.</p>
 <div class="grid">
 <form id="entry" autocomplete="off">
@@ -59,7 +88,7 @@ footer{font-size:14px;padding-bottom:38px;color:var(--ink)}#empty{margin:16px 0 
 <small id="alt"></small>
 <p id="next"></p>
 <small id="context"></small>
-<p class="footnote">An estimate using the supplied rates. A difference alone cannot establish an incorrect charge. Check fees, rounding and discount eligibility.</p>
+<p class="footnote">Missing cache fields are treated as zero. Confirm your usage breakdown. A difference alone cannot establish an incorrect charge. Check fees, rounding and discount eligibility.</p>
 <div class="row"><button type="button" class="alt" id="save">Save JSON</button><button type="button" class="link" id="print">Print summary</button></div>
 </div>
 </section>

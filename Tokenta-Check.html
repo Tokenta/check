@@ -6,20 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tokenta · Offline API cost check</title>
 <style>
-:root{--black:#18201f;--ink:#495654;--green:#006a56;--line:#d9e0dd}
-*{box-sizing:border-box}body{margin:0;background:#f6f8f6;color:var(--black);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em}
+:root{--black:#18191c;--ink:#484c56;--silver:#323238;--line:#d9dce3}
+*{box-sizing:border-box}body{margin:0;background:#f4f4f6;color:var(--black);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em}
 main{max-width:1120px;width:91.5%;margin:auto}header,footer,.row{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}header{padding:32px 0 24px;border-bottom:1px solid var(--line)}header svg{width:145px;height:28px}
-header span{font-size:14px;color:var(--green);font-weight:600}header span:before{content:"";display:inline-block;height:.55em;width:.55em;margin-right:.5em;border-radius:50%;background:#008c70}
+header span{font-size:14px;color:var(--silver);font-weight:600}header span:before{content:"";display:inline-block;height:.55em;width:.55em;margin-right:.5em;border-radius:50%;background:#c2c5cb}
 h1,h2,p{margin:0}h1{font-size:clamp(36px,5vw,62px);letter-spacing:-.06em;line-height:1.08;margin:32px 0 14px;font-weight:620}
-h2{font-size:21px;line-height:1.2;letter-spacing:-.04em}p{color:var(--ink)}a,.link{color:var(--green);text-decoration:underline;text-underline-offset:3px}
-.grid{display:grid;grid-template-columns:1.04fr 1fr;align-items:start;gap:22px;margin:26px auto}section,form{border:1px solid #dce1dd;background:white;padding:clamp(18px,2.1vw,28px);border-radius:20px;box-shadow:0 4px 8px #19392d05;min-width:0}
-textarea,input{font:inherit;color:inherit;width:100%;border:1px solid #c6cecb;background:#fcfdfc;border-radius:9px;padding:10px 12px;margin-top:6px;min-width:0}textarea{margin:16px 0 4px;font:14px/1.45 Consolas,"SFMono-Regular",monospace;height:184px;resize:vertical;tab-size:2}
-button{font:inherit;cursor:pointer;color:#fff;background:var(--black);border-radius:10px;border:none;font-weight:600;padding:12px 20px;transition:transform .15s}button:hover{background:var(--green)}button:active{transform:scale(.98)}button.link{padding:5px 0;border:none;background:none;font-size:14px}button.alt{color:var(--black);background:#edf1ef}button:disabled{opacity:.52;cursor:auto}
-:focus-visible{outline:3px solid #00a184;outline-offset:3px}fieldset{padding:0;border:none;margin:20px auto}legend{font-weight:600;font-size:16px;padding:0 0 10px}label,small{display:block;font-size:14px;color:var(--ink)}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.04em}p{color:var(--ink)}a,.link{color:var(--silver);text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;align-items:start;gap:22px;margin:26px auto}section,form{border:1px solid #dcdce1;background:white;padding:clamp(18px,2.1vw,28px);border-radius:20px;box-shadow:0 4px 8px #15161605;min-width:0}
+textarea,input{font:inherit;color:inherit;width:100%;border:1px solid #c6c8ce;background:#fcfcfd;border-radius:9px;padding:10px 12px;margin-top:6px;min-width:0}textarea{margin:16px 0 4px;font:14px/1.45 Consolas,"SFMono-Regular",monospace;height:184px;resize:vertical;tab-size:2}
+button{font:inherit;cursor:pointer;color:#fff;background:var(--black);border-radius:10px;border:none;font-weight:600;padding:12px 20px;transition:transform .15s}button:hover{background:var(--silver)}button:active{transform:scale(.98)}button.link{padding:5px 0;border:none;background:none;font-size:14px}button.alt{color:var(--black);background:#eeeff2}button:disabled{opacity:.52;cursor:auto}
+:focus-visible{outline:3px solid #9ba8cc;outline-offset:3px}fieldset{padding:0;border:none;margin:20px auto}legend{font-weight:600;font-size:16px;padding:0 0 10px}label,small{display:block;font-size:14px;color:var(--ink)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label:last-child{grid-column:1/-1}input{font-size:16px;color:var(--black)}
 form .row button[type=submit]{flex:1}#problem{margin-top:10px;color:#922b15}#problem:empty{margin:0}
-#report h2{margin-bottom:20px}.price{display:block;color:var(--black);font-size:clamp(31px,4.5vw,56px);line-height:1.2;font-weight:620;letter-spacing:-.06em;overflow-wrap:anywhere}.total{background:#eff8f4;border-radius:14px;padding:20px}
-.chip{color:var(--green);font-size:13px;font-weight:600}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #cddfd8;padding-top:14px;margin-top:14px}.numbers b{font-size:20px;font-weight:600;overflow-wrap:anywhere}
+#report h2{margin-bottom:20px}.price{display:block;color:var(--black);font-size:clamp(31px,4.5vw,56px);line-height:1.2;font-weight:620;letter-spacing:-.06em;overflow-wrap:anywhere}.total{background:#f3f4f8;border-radius:14px;padding:20px}
+.chip{color:var(--silver);font-size:13px;font-weight:600}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #cfd1d7;padding-top:14px;margin-top:14px}.numbers b{font-size:20px;font-weight:600;overflow-wrap:anywhere}
 table{border-collapse:collapse;margin:21px 0 16px;width:100%;font-size:14px;table-layout:fixed;text-align:right;font-variant-numeric:tabular-nums}
 td,th{border-bottom:1px solid var(--line);padding:9px 0 9px 5px;overflow-wrap:anywhere;vertical-align:top}
 td:first-child,th:first-child{text-align:left;padding-left:0;width:30%}th{font-weight:500;font-size:13px;color:var(--ink)}
@@ -27,10 +27,39 @@ td:first-child,th:first-child{text-align:left;padding-left:0;width:30%}th{font-w
 footer{font-size:14px;padding-bottom:38px;color:var(--ink)}#empty{margin:16px 0 0}
 @media(max-width:800px){.grid{grid-template-columns:1fr}header{padding:23px 0 18px}header svg{width:125px}header span{font-size:12px}h1{margin-top:26px}.row{gap:10px}section .row button{padding:12px}td,th{font-size:12px}.fields{gap:9px}#report{scroll-margin:14px}}
 @media print{body{background:white}main{width:96%}.grid{display:block}form,footer,button,main>p,#empty{display:none}header{padding-top:0}h1{font-size:34px}section{box-shadow:none}.total{print-color-adjust:exact}#report{outline:none}}
+@media screen{
+:root{color-scheme:dark;--black:#f2f3f7;--ink:#b6b8c1;--silver:#dadce4;--line:#313337}
+body{background:radial-gradient(75% 67% at 78% 0,#252629 0%,transparent 80%),linear-gradient(146deg,#0a0a0e,#121315 58%,#08090c);min-height:100vh}
+header svg{filter:brightness(0) invert(1)}
+header span{text-transform:uppercase;letter-spacing:.08em;font:12px/1.45 Consolas,monospace;color:#ddd}
+h1{font-weight:500}h1 i{font-family:Georgia,serif;letter-spacing:-.06em;font-weight:400;color:#c4c5cb}
+section,form{background:linear-gradient(150deg,#17191beb,#101114ed);border-color:#2e3035;border-radius:15px;box-shadow:0 20px 50px #0002}
+textarea,input{background:#090a0d;border-color:#393c41;border-radius:7px;transition:background .2s,border-color .2s}
+input:focus,textarea:focus{background:#121317;border-color:#687078}
+button{color:#0e0e10;background:linear-gradient(175deg,#f5f5f6,#babcc5);font-size:.94rem;font-weight:600}
+button:hover{background:#f8f9fb}
+button.alt{background:#26272d;border:1px solid var(--line)}
+button.alt:hover{background:#33343b}
+button.link{color:#d9dbe7;background:transparent}
+button.link:hover{color:#fff}
+#problem{color:#ffbfad}
+.total{background:linear-gradient(127deg,#e4e6ea,#fafafa 54%,#c5c7cf);color:#16171b;border-radius:10px}
+.total .price{color:#0c0d0f;letter-spacing:-.05em;font-weight:500}
+.total small{color:#3a3b41}.numbers{border-color:#b4b7bc}
+#empty{background:linear-gradient(25deg,#1a1b20,#21242a);padding:1.1rem;border-radius:8px;border:1px solid #34363c}
+#report:focus{outline-offset:6px;outline-width:1px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes unfold{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:none}}
+.grid>*{animation:unfold .65s cubic-bezier(.2,.8,.3,1) backwards}#report{animation-delay:.09s}
+#answer:not([hidden])>*{animation:unfold .5s cubic-bezier(.16,1,.3,1) backwards}
+#answer:not([hidden]) table{animation-delay:.07s}
+#answer:not([hidden]) #next{animation-delay:.12s}
+}
 </style></head>
 <body><main>
 <header><svg role="img" aria-label="Tokenta" xmlns="http://www.w3.org/2000/svg" viewBox="11 10 356 61"><path fill-rule="evenodd" fill="#16191a" d="M344.0,31.2L344.7,31.0L345.9,32.1L352.8,45.6L352.9,46.1L352.5,46.9L351.4,47.2L337.3,47.2L336.2,46.6L336.2,45.6L343.1,32.3zM136.0,29.0L137.9,28.3L151.1,28.2L153.1,28.7L154.4,29.7L154.9,30.6L155.2,32.0L155.2,49.0L154.8,50.9L153.9,52.1L152.8,52.8L151.7,53.0L137.8,53.0L136.7,52.8L135.4,51.9L134.4,49.8L134.4,32.0L135.0,30.1zM35.1,22.9L34.1,22.9L33.4,23.2L32.0,25.1L12.9,57.2L12.3,59.8L12.3,65.3L13.0,67.7L14.5,69.0L16.3,69.4L21.5,69.4L23.3,68.8L24.0,67.7L28.7,51.7L31.0,42.8L31.7,41.0L35.3,27.3L36.2,24.8L35.9,23.5zM48.3,22.8L47.4,23.5L47.2,24.9L48.1,27.3L49.4,32.9L50.9,37.8L51.3,40.2L51.9,41.6L53.2,47.1L53.9,48.9L59.1,67.7L59.9,68.8L61.0,69.3L66.9,69.4L68.6,69.0L70.2,67.5L70.7,65.8L70.7,58.9L70.1,56.7L51.8,25.9L49.7,23.0zM41.1,22.8L40.1,23.5L39.7,24.9L39.5,30.4L37.2,51.9L35.9,67.5L36.9,68.9L37.9,69.3L44.4,69.4L46.2,68.9L47.0,68.0L47.2,67.3L47.1,63.6L46.6,60.4L46.5,57.3L44.7,40.4L44.5,35.7L43.3,24.8L42.6,23.2L41.8,22.8zM341.4,21.4L340.1,22.5L322.9,55.8L322.7,57.2L323.0,58.4L324.1,59.6L325.2,60.1L327.3,60.2L328.5,59.9L329.4,59.4L330.3,58.4L332.9,53.4L334.3,52.8L354.1,52.8L355.4,53.0L356.3,53.7L358.7,58.4L359.9,59.6L361.5,60.2L363.2,60.2L364.6,59.7L365.5,58.9L366.0,58.0L365.9,55.7L349.6,22.8L348.4,21.6L347.4,21.1L342.8,21.0zM290.2,21.2L289.1,22.1L288.6,23.7L288.9,26.6L289.7,27.7L291.4,28.3L299.3,28.3L300.5,28.8L301.0,29.5L301.2,30.7L301.3,58.2L301.9,59.5L303.0,60.1L307.4,60.1L308.2,59.7L308.8,59.0L309.2,56.8L309.2,29.7L310.0,28.7L311.0,28.3L319.2,28.3L321.0,27.8L321.7,27.1L322.0,26.2L321.8,22.5L321.0,21.4L319.8,21.0L291.0,21.0zM248.5,21.4L247.5,23.0L247.5,58.2L248.0,59.3L249.5,60.2L253.3,60.2L254.6,59.7L255.3,58.6L255.5,57.8L255.5,35.1L256.2,34.8L257.9,36.4L273.1,57.8L274.6,59.5L276.5,60.2L280.7,60.2L282.4,59.6L283.2,58.1L283.3,54.4L283.2,23.2L282.8,21.9L282.2,21.3L281.4,21.0L277.4,21.0L276.3,21.4L275.5,22.5L275.5,45.1L275.3,45.9L274.9,46.3L274.4,46.3L273.9,45.9L272.4,43.4L261.8,28.7L256.3,21.5L254.9,21.0L249.5,21.0zM213.1,21.7L211.7,23.1L210.8,25.5L210.8,55.7L211.2,57.3L212.0,58.6L213.4,59.7L215.5,60.2L238.4,60.2L239.7,59.8L240.3,59.3L240.8,58.2L240.8,55.1L240.3,53.9L239.2,53.1L221.1,53.0L220.0,52.8L219.2,52.2L218.6,50.9L218.6,46.1L219.0,45.0L219.7,44.3L220.6,44.0L236.2,44.0L237.1,43.7L237.9,42.9L238.3,41.6L238.3,39.8L237.8,38.1L237.1,37.5L236.2,37.2L220.5,37.1L219.9,36.9L219.0,36.1L218.6,35.1L218.6,30.5L219.0,29.4L219.7,28.7L221.0,28.2L237.8,28.3L239.4,28.0L240.4,27.2L240.7,26.5L240.8,22.9L240.4,22.0L239.8,21.4L238.5,21.0L215.2,21.0zM131.5,22.4L130.2,23.4L128.4,25.5L127.1,27.9L126.6,29.8L126.5,50.8L127.0,53.6L128.6,56.4L130.0,57.9L131.4,58.9L133.4,59.8L135.9,60.3L153.8,60.3L156.9,59.6L158.7,58.6L160.8,56.6L162.1,54.5L162.8,52.5L163.1,49.6L163.0,30.1L162.2,27.1L160.8,24.8L158.0,22.3L155.8,21.3L154.0,21.0L135.9,21.0L134.3,21.2zM89.8,21.2L89.0,21.8L88.4,23.2L88.5,26.2L89.2,27.7L90.7,28.3L98.6,28.3L99.7,28.7L100.4,29.6L100.5,58.1L100.9,59.2L102.4,60.2L106.4,60.2L107.1,60.0L108.0,59.3L108.5,58.0L108.4,42.4L108.7,29.6L109.5,28.6L110.7,28.2L117.9,28.3L119.5,27.9L120.2,27.3L120.7,26.4L120.8,23.6L120.6,22.6L119.7,21.4L118.5,21.0L90.6,21.0zM203.4,21.4L202.4,21.0L198.9,20.9L196.7,21.0L195.3,21.5L182.3,36.0L181.0,37.1L180.0,36.9L179.5,35.8L179.5,23.0L179.2,22.2L178.4,21.3L177.4,21.0L173.2,21.0L171.9,21.7L171.2,23.1L171.2,58.0L171.4,58.7L172.2,59.7L173.5,60.2L177.1,60.2L178.5,59.7L179.1,59.1L179.5,58.2L179.5,44.5L179.8,43.9L180.4,43.5L181.2,43.7L194.0,58.0L195.9,59.8L197.1,60.2L203.4,60.2L204.3,60.0L205.1,59.4L205.2,58.3L204.7,57.4L191.2,42.9L189.3,40.4L189.3,39.5L190.0,38.3L203.7,23.4L203.9,22.4zM12.4,14.4L12.3,25.6L12.9,27.1L13.5,27.7L14.5,28.1L15.8,28.1L17.0,27.6L28.3,19.1L29.5,18.4L30.8,18.1L52.6,18.1L54.9,19.1L66.8,28.0L68.2,28.2L69.4,27.8L70.4,26.8L70.7,26.0L70.6,14.1L70.2,13.1L69.4,12.1L67.3,11.2L15.9,11.2L14.6,11.5L13.5,12.2L13.0,12.8z"/></svg><span>Offline calculator</span></header>
-<h1>Check your API bill.</h1>
+<h1>Check your <i>API bill.</i></h1>
 <p>Compare text token counts with your own rates. Everything stays on this device.</p>
 <div class="grid">
 <form id="entry" autocomplete="off">
@@ -59,7 +88,7 @@ footer{font-size:14px;padding-bottom:38px;color:var(--ink)}#empty{margin:16px 0 
 <small id="alt"></small>
 <p id="next"></p>
 <small id="context"></small>
-<p class="footnote">An estimate using the supplied rates. A difference alone cannot establish an incorrect charge. Check fees, rounding and discount eligibility.</p>
+<p class="footnote">Missing cache fields are treated as zero. Confirm your usage breakdown. A difference alone cannot establish an incorrect charge. Check fees, rounding and discount eligibility.</p>
 <div class="row"><button type="button" class="alt" id="save">Save JSON</button><button type="button" class="link" id="print">Print summary</button></div>
 </div>
 </section>
@@ -87,8 +116,13 @@ function count(v, fallback) {
 function readUsage(entry) {
   if (!object(entry)) fail("Expected one JSON response or usage object per entry.")
   const r = object(entry.response) ? entry.response : entry
+  if (own(r,"usageMetadata") && own(r,"usage")) fail("Two sets of usage totals in one record.")
+  if (own(r,"model") && own(r,"modelVersion") && r.model !== r.modelVersion)
+    fail("Two different returned model labels. Confirm your rate card first.")
   const u = r.usageMetadata ?? r.usage ?? r
   if (!object(u)) fail("Expected a usage object.")
+  if ([r.service_tier,u.service_tier,u.traffic_type].some(t=>["flex","priority","batch","scale"].includes(String(t).toLowerCase())))
+    fail("This service tier requires its own calculation.")
   const gem = own(u, "promptTokenCount")
   const chat = own(u, "prompt_tokens")
   const separate = own(u, "input_tokens")
@@ -99,6 +133,14 @@ function readUsage(entry) {
   const anthropic = separate && (r.type === "message" || own(u,"cache_read_input_tokens") || own(u,"cache_creation_input_tokens") || own(u,"cache_creation"))
   const d = (chat ? u.prompt_tokens_details : u.input_tokens_details) ?? {}
   const o = (chat ? u.completion_tokens_details : u.output_tokens_details) ?? {}
+  if (chat && (own(u,"input_tokens_details") || ["cache_read_input_tokens","cache_creation_input_tokens","cache_creation"].some(k=>own(u,k))) ||
+      separate && own(u,"prompt_tokens_details") || gem && (own(u,"input_tokens_details") || own(u,"prompt_tokens_details")))
+    fail("Use the cache fields from a single provider format.")
+  if (gem && r.candidates?.some?.(c=>c.content?.parts?.some?.(p=>p.inlineData||p.fileData)) ||
+      r.choices?.some?.(c=>c.message?.audio) || r.output?.some?.(o=>o.type==="image_generation_call"))
+    fail("Separate media and non-text charges first.")
+  if (["prompt_tokens_details","input_tokens_details","completion_tokens_details","output_tokens_details"].some(k=>own(u,k)&&!object(u[k])))
+    fail("Token details must be an object.")
   const unsupported = [d.audio_tokens, d.image_tokens, d.video_tokens, o.audio_tokens,
     o.image_tokens, o.video_tokens, u.toolUsePromptTokenCount, ...Object.values(u.server_tool_use ?? {})]
   const tokens = [u.promptTokensDetails, u.candidatesTokensDetails, u.cacheTokensDetails].flat()
@@ -112,27 +154,59 @@ function readUsage(entry) {
   const regularOrTotal = count(gem ? u.promptTokenCount : chat ? u.prompt_tokens : u.input_tokens)
   const cached = count(gem ? u.cachedContentTokenCount : anthropic ? u.cache_read_input_tokens :
     d.cached_tokens !== undefined ? d.cached_tokens : u.prompt_cache_hit_tokens, 0)
-  const written = count(anthropic ? u.cache_creation_input_tokens : d.cache_write_tokens, 0)
+  const lifetime = d.cache_write_tokens_details
+  if (own(d,"cache_write_tokens_details") && (!object(lifetime)||anthropic||gem||
+      Object.keys(lifetime).some(k=>!["ttl_30m_tokens","ttl_12h_tokens"].includes(k))))
+    fail("Unrecognized cache-write duration.")
+  const fast = count(lifetime?.ttl_30m_tokens,0)
+  const slow = count(lifetime?.ttl_12h_tokens,0)
+  if (fast && slow) fail("Separate cache-write durations before pricing.")
+  const written = count(anthropic ? u.cache_creation_input_tokens : d.cache_write_tokens, fast+slow)
+  if (lifetime && fast+slow!==written) fail("Cache-write subtotals do not add up.")
+  let tier=written ? (fast?"30m":slow?"12h":"unspecified") : ""
   const fresh = regularOrTotal - (anthropic ? 0 : cached + written)
   const out = count(gem ? u.candidatesTokenCount : chat ? u.completion_tokens : u.output_tokens) +
     (gem ? count(u.thoughtsTokenCount, 0) : 0)
   const split = u.cache_creation
   if (split != null) {
-    if (!object(split)) fail("Invalid cache-write breakdown.")
+    if (!object(split) || Object.keys(split).some(k=>!["ephemeral_1h_input_tokens","ephemeral_5m_input_tokens"].includes(k))) fail("Invalid cache-write breakdown.")
     const a = count(split.ephemeral_1h_input_tokens, 0)
     const b = count(split.ephemeral_5m_input_tokens, 0)
     if (a && b) fail("Check the two cache-write durations separately.")
+    if (a||b) tier=a?"1h":"5m"
     if (a + b !== written) fail("Confirm the total cache-write count.")
   }
+  if (o.reasoning_tokens!==undefined && count(o.reasoning_tokens)>out) fail("Reasoning tokens exceed output.")
   const total = gem ? u.totalTokenCount : u.total_tokens
   if (fresh < 0 || (total !== undefined && count(total) !== fresh + cached + written + out) ||
       (chat && own(u,"prompt_cache_hit_tokens") && count(u.prompt_cache_hit_tokens) !== cached) ||
       (chat && own(u,"prompt_cache_miss_tokens") && count(u.prompt_cache_miss_tokens) !== fresh))
     fail("Token counts disagree. Confirm the cache split and reported total.")
   return {
-    usage: {input:fresh, read:cached, write:written, output:out},
+    tier, usage: {input:fresh, read:cached, write:written, output:out},
     format: gem ? "Gemini" : chat ? "Chat" : anthropic ? "Anthropic" : "Responses",
     model: r.modelVersion ?? r.model ?? ""
+  }
+}
+// Check names after JSON parsing. Duplicate fields are inherently ambiguous.
+// Bound nesting and refuse escaped credential field names before any export.
+function checkNames(s){
+  const keys=[]
+  for(let i=0;i<s.length;i++){
+    if(s[i]==="{"){if(keys.length>=96)fail("Too many nested objects.");keys.push(new Set());continue}
+    if(s[i]==="}"){keys.pop();continue}
+    if(s[i]!=='"')continue
+    const a=i
+    while(++i<s.length){if(s[i]==="\\")i++;else if(s[i]==='"')break}
+    let p=i+1;while(p<s.length && /\s/.test(s[p]))p++
+    const value=JSON.parse(s.slice(a,i+1))
+    if(s[p]!==":" || !keys.length){
+      if(/(?:\bsk-[\w-]{15,}|\bBearer\s+[\w.-]{12,}|\bAIza[\w-]{28,})/i.test(value))fail("Remove credentials before comparing.")
+      continue
+    }
+    if(/^(?:api[-_]?key|authorization|x-api-key|access_token|secret|password|private_key|refresh_token|client_secret|x-goog-api-key)$/i.test(value))fail("Remove credentials before comparing.")
+    if(keys.at(-1).has(value))fail("Duplicate JSON field. Check the original record.")
+    keys.at(-1).add(value)
   }
 }
 function parseUsage(text) {
@@ -146,12 +220,16 @@ function parseUsage(text) {
     try { entries = text.trim().split(/\r?\n/).filter(l => l.trim()).map(l => JSON.parse(l)) }
     catch { fail("Invalid JSON or JSONL. Check commas and quotation marks.") }
   }
+  checkNames(text)
   const list = Array.isArray(entries) ? entries : [entries]
   if (!list.length || list.length > 200) fail("Use 1–200 final responses.")
   const rows = list.map(readUsage)
   if (rows.length > 1 && (rows.some(r => typeof r.model !== "string" || !r.model.trim()) ||
       new Set(rows.map(r => r.model)).size !== 1 || new Set(rows.map(r => r.format)).size !== 1))
     fail("Batches need one format and the same explicit model on every response.")
+  const tiers=rows.map(r=>r.tier).filter(Boolean)
+  if (new Set(tiers).size>1 || (tiers.length>1 && tiers.includes("unspecified")))
+    fail("Confirm all cache writes use the same duration.")
   return rows
 }
 function scaled(value, digits, name) {
