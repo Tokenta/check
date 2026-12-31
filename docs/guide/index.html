@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<title>How to reconcile an AI API invoice · Tokenta Check</title>
+<meta name="description" content="Compare three API model charges, separate overages from credits and build an evidence packet using a fictional statement, rates and a free workbook.">
+<link rel="canonical" href="https://tokenta.github.io/check/guide/">
+<meta property="og:title" content="Why a net difference can hide two billing questions">
+<meta property="og:description" content="Follow a three-model example from usage to invoice. Includes a workbook and a printable checklist.">
+<meta property="og:image" content="https://tokenta.github.io/check/cover.jpg">
+<link rel="icon" href="../mark.svg">
+<link rel="preload" href="../inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../project.css">
+<link rel="stylesheet" href="guide.css">
+<script defer src="guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#example">Skip to example</a>
+<header><nav class="bound"><a class="logo" href="../" aria-label="Tokenta Check"><img src="../logo.svg" width="146" height="25" alt="Tokenta"></a><a href="#example">Example</a><a href="#evidence">Checklist</a><a href="#terms">Policy</a><a class="header-link" href="https://github.com/Tokenta/check">GitHub ↗</a></nav></header>
+<main class="bound guide">
+<section class="feature">
+ <div class="paper"><div class="tag">Field guide &nbsp; / &nbsp; 01 &nbsp; · &nbsp; API billing</div>
+  <h1>One bill.<br><i>Two questions.</i></h1>
+  <p class="dek">A bill that is $11.85 above your estimate can hide a $12.00 difference on one model and a $0.15 difference in the other direction. Start with the individual lines.</p>
+  <div class="actions"><a class="primary" href="https://github.com/Tokenta/check/releases/download/v2.0.0/Tokenta-Batch-Sample.xlsx">Get the workbook ↓</a><a href="#example">See the math ↓</a></div>
+ </div>
+ <figure aria-label="Fictional three-model invoice in USD">
+ <div class="glass"><div class="slip"><div class="strip"><b>TK</b> EXAMPLE &nbsp; / &nbsp; 03</div>
+ <small>Estimated usage</small><strong>$28.20</strong>
+ <div class="row"><span>Atlas Pro</span><span>+$12.00</span></div><div class="row"><span>Meridian Mini</span><span>$0.00</span></div><div class="row"><span>Horizon Code</span><span>−$0.15</span></div>
+ <div class="strip foot"><b>Billed</b> <strong>$40.05</strong></div><div class="bars"></div>
+ </div></div></figure>
+</section>
+<section id="example" class="chapter">
+ <div class="label">01 &nbsp; / &nbsp; Read the difference <span>Illustration · USD</span></div>
+ <h2>Compare each model separately.</h2>
+ <p>Use one provider, one billing period and one price version. Convert the input counts to millions before multiplying by the price. In this example, all cache reads qualify for the discounted rate.</p>
+ <div class="matrix">
+ <div class="mrow mhead"><span>Model</span><span>Billed</span><span>Estimate</span><span>Difference</span></div>
+ <a class="mrow" href="#atlas" aria-current="true"><b>Atlas Pro</b><span>24.00</span><span>12.00</span><span>+12.00</span></a>
+ <a class="mrow" href="#meridian"><b>Meridian Mini</b><span>4.80</span><span>4.80</span><span>0.00</span></a>
+ <a class="mrow" href="#horizon"><b>Horizon Code</b><span>11.25</span><span>11.40</span><span>−0.15</span></a>
+ <div class="mrow mtotal"><b>Total</b><span>40.05</span><span>28.20</span><span>+11.85</span></div>
+ </div>
+ <p class="hint">Pick a line to inspect its calculation. All figures and names are fictional.</p>
+ <div class="working" aria-live="polite">
+ <article id="atlas"><small>Atlas Pro &nbsp; / &nbsp; cache eligibility</small><h3>Were the 8 million reads eligible?</h3><p>10 million input tokens include 8 million cache reads. Count those reads once. The full input rate reproduces the billed amount, which gives you a question for the provider.</p><code>2 × $2 + 8 × $0.50 + 0.5 × $8 = $12.00</code></article>
+ <article id="meridian"><small>Meridian Mini &nbsp; / &nbsp; matching line</small><h3>Do the stated rates reproduce this line?</h3><p>The ordinary input, cache and output terms sum to the billed amount. This check only covers the quantities and rates supplied.</p><code id="meridianMath">8 × $0.40 + 1 × $1.60 = $4.80</code></article>
+ <article id="horizon"><small>Horizon Code &nbsp; / &nbsp; lower charge</small><h3>Was there an adjustment?</h3><p>The billed total is below the estimate. Ask about discounts, credits or rounding. Preserve the negative sign when preparing the provider ticket.</p><code id="horizonMath">2.5 × $3 + 0.5 × $0.30 + 0.25 × $15 = $11.40</code></article>
+ </div>
+ <div class="actions"><a class="primary" href="https://tokenta.toni-adreal-5851.chatgpt.site/terminal/reconcile?src=github">Open the free example ↗</a><a href="https://github.com/Tokenta/check/releases/download/v2.0.0/Tokenta-Batch-Sample.pdf">Read the sample PDF ↗</a></div>
+</section>
+<section id="evidence" class="chapter"><div class="label">02 &nbsp; / &nbsp; Prepare the evidence <span>Print or save</span></div>
+<h2>What belongs in a support request?</h2>
+<p>Collect only the minimum needed to reproduce the amount. Keep credentials, message content and customer identifiers out of public issues and support drafts.</p>
+<div class="checks">
+<label><input type="checkbox"><span><b>One billing window and currency</b>Use the same cutoffs and timezone on the invoice and usage export.</span></label>
+<label><input type="checkbox"><span><b>Model and rate card</b>Save the applicable prices, effective date, context tier, cache write duration and any negotiated discount.</span></label>
+<label><input type="checkbox"><span><b>Final metered usage</b>Use the last usage record. Check whether reads and writes are already included in the input count. Missing data stays unknown.</span></label>
+<label><input type="checkbox"><span><b>Charge and exclusions</b>Separate routing fees, retries, taxes, non-text units, credits and rounding from token charges.</span></label>
+<label><input type="checkbox"><span><b>Separate questions</b>Ask the provider about the positive and negative lines individually. A residual alone cannot establish overbilling or model substitution.</span></label>
+</div>
+<div class="actions"><button type="button" class="primary" id="print">Print the checklist</button><a href="../#example">Explore cache pricing ↗</a></div>
+</section>
+<section class="chapter" id="terms"><div class="label">03 &nbsp; / &nbsp; Support policy <span>Tokenta Check</span></div>
+<h2>Written reviews &amp; refunds</h2>
+<p>The open-source calculator, examples and exports are free. For optional human review, a single endpoint and model costs $49 USD. One bill for up to three models costs $149 USD and includes a reconciliation workbook. Both are one-time services. See the <a href="https://tokenta.toni-adreal-5851.chatgpt.site/review?src=github">review details</a>.</p>
+<p class="policy">Before you pay, we agree by email on the records to review, the deliverables, the total in USD and the delivery date. You can cancel for a full refund before work starts. We confirm by email when work begins. If we cannot deliver by the agreed date, you may choose a new date or a full refund. If the report misses an agreed item, we will correct it at no charge or refund the undelivered portion. These are digital services. No physical return is needed. Email team@tokenta.space with your reference. Approved refunds go back through the original payment method. Your statutory rights are unaffected.</p>
+<p>These reviews cover usage records you are authorized to share. We cannot establish the identity of a remote model or guarantee a refund from your provider. Never pay through a wallet deposit or send card details by email.</p>
+</section>
+</main>
+<footer class="bound"><span>Tokenta Check</span><a href="../">Free calculator</a><a href="https://github.com/Tokenta/check">View source ↗</a><a href="https://tokenta.toni-adreal-5851.chatgpt.site/privacy?src=github">Privacy ↗</a></footer>
+</body>
+</html>

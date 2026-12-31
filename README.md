@@ -65,3 +65,8 @@ The builder combines `check.mjs`, `src/sheet.html` and `docs/logo.svg` into the 
 [Watch the 40-second film with captions](https://tokenta.github.io/check/#film) · [Download English captions](docs/en.vtt)
 
 For a bug, include a minimal fictional example, expected result and browser or Node version. Keep real logs and billing records out of public issues.
+
+
+## Reading an invoice
+
+[Follow three model lines from usage to charges](https://tokenta.github.io/check/guide/). The guide includes an annotated example, a printable evidence checklist, and the [written review and refund policy](https://tokenta.github.io/check/guide/#terms). The calculator and its exports stay free.
