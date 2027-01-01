@@ -6,6 +6,10 @@
 
 [Interactive example](https://tokenta.github.io/check/#example) · [Open the offline calculator](https://tokenta.github.io/check/Tokenta-Check.html) · [Download HTML](https://github.com/Tokenta/check/releases/latest/download/Tokenta-Check.html) · [Terminal](https://tokenta-check.toni-adreal-5851.chatgpt.site/terminal?src=github)
 
+## Why did the bill go up?
+
+[Compare two billing periods](<https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=models&src=github>) in the free web tool. Paste model names and two USD totals per model. In the example, a $680 increase and an $80 decrease explain a $600 rise. [Compare itemized bills](<https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=lines&src=github>) to separate rate and usage changes from the remaining difference. The comparison runs locally in your browser.
+
 ## Use the calculator
 
 Save `Tokenta-Check.html`, open it in a recent browser and choose **Load example**. Input, rates and calculation stay in the page. The single file includes all calculator code and works offline. No extension, login, API key or package installation is required.
