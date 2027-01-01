@@ -69,3 +69,5 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:6.3rem;gap:1.4
 .reveal.waiting{opacity:0;transform:translateY(36px);filter:blur(4px)}.reveal{transition:opacity .8s var(--ease),filter .8s var(--ease),transform .84s var(--ease)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,*::before{animation:none!important;transition:none!important}}
+
+#receipt .repeat{color:#f4f5f7;align-items:baseline;gap:18px}#receipt .repeat dt{line-height:1.45}#receipt .repeat dd{font-weight:560;font-variant-numeric:tabular-nums}

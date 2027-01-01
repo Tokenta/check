@@ -1,10 +1,10 @@
 # Tokenta Check
 
-[![Tokenta Terminal, a silver marble mark on a charcoal background](docs/cover.jpg)](https://tokenta.toni-adreal-5851.chatgpt.site/check?example=billing&src=github)
+[![Tokenta Terminal, a silver marble mark on a charcoal background](docs/cover.jpg)](https://tokenta-check.toni-adreal-5851.chatgpt.site/check?example=billing&src=github)
 
 **Should 8,000 cache reads get a discount?** Run the same 10,000-token request with two rates. Then check your own bill locally.
 
-[Interactive example](https://tokenta.github.io/check/#example) · [Open the offline calculator](https://tokenta.github.io/check/Tokenta-Check.html) · [Download HTML](https://github.com/Tokenta/check/releases/latest/download/Tokenta-Check.html) · [Terminal](https://tokenta.toni-adreal-5851.chatgpt.site/terminal?src=github)
+[Interactive example](https://tokenta.github.io/check/#example) · [Open the offline calculator](https://tokenta.github.io/check/Tokenta-Check.html) · [Download HTML](https://github.com/Tokenta/check/releases/latest/download/Tokenta-Check.html) · [Terminal](https://tokenta-check.toni-adreal-5851.chatgpt.site/terminal?src=github)
 
 ## Use the calculator
 
@@ -23,7 +23,9 @@ For a private check, remove credentials, account and request IDs, prompts and re
 
 At the full input rate this example costs $0.024. The difference of $0.012 is the amount to ask about. A discount can depend on eligibility, the provider's billing policy or the service tier. These fictional rates and amounts illustrate the arithmetic.
 
-[Run the numbers in Terminal](https://tokenta.toni-adreal-5851.chatgpt.site/check?example=billing&src=github) · [Try a three-model reconciliation](https://tokenta.toni-adreal-5851.chatgpt.site/terminal/reconcile?src=github) · [Read the method](https://tokenta.toni-adreal-5851.chatgpt.site/method?src=github)
+A $0.012 difference per call would add up to $12 at 1,000 identical calls. [Change the call count in Terminal](https://tokenta-check.toni-adreal-5851.chatgpt.site/check?example=billing&view=volume&src=github) to test the scale. Check the actual billing period and cache rules before drawing any conclusion about a charge.
+
+[Run the numbers in Terminal](https://tokenta-check.toni-adreal-5851.chatgpt.site/check?example=billing&src=github) · [Try a three-model reconciliation](https://tokenta-check.toni-adreal-5851.chatgpt.site/terminal/reconcile?src=github) · [Read the method](https://tokenta-check.toni-adreal-5851.chatgpt.site/method?src=github)
 
 ## Command line
 
@@ -46,7 +48,7 @@ node check.mjs --example --billed 0.018
 
 With the example rates, pricing 4,000 of 8,000 reads at the cache rate would give $0.018. This is a hypothesis. The provider must confirm the actual applied rate. The JSON export keeps the reported counts and estimate separate from `cacheScenario`. A non-integer solution reports its two neighbors. If the total is beyond both endpoints, look for fees or differences in the pricing period.
 
-For a planned workload, the [prompt cache calculator](https://tokenta.toni-adreal-5851.chatgpt.site/cache-pricing?src=github) shows the first read count that pays for the write premium and storage costs.
+For a planned workload, the [prompt cache calculator](https://tokenta-check.toni-adreal-5851.chatgpt.site/cache-pricing?src=github) shows the first read count that pays for the write premium and storage costs.
 
 ### Cache writes on compatible gateways
 
@@ -69,7 +71,7 @@ Here 7,500 regular tokens cost $0.015, 2,500 writes cost $0.015 and 500 output t
 
 The offline edition accepts a single JSON object, a JSON array or JSONL, with a maximum of 200 records and 1 MiB. Use final counts from one model and one format per file. A batch requires matching explicit model labels. Rates support six decimal places and charges support twelve. Integer arithmetic is used until display. Unreported cache categories are estimated at zero. Verify missing fields at the source.
 
-Split durations, special tiers, server tools, multimedia, streaming fragments, taxes, minimum charges, credits, retries and routing fees need separate review. A returned label cannot prove which upstream model ran. The browser-based [Terminal](https://tokenta.toni-adreal-5851.chatgpt.site/terminal?src=github) also handles multi-model bills, price references and a local report assistant.
+Split durations, special tiers, server tools, multimedia, streaming fragments, taxes, minimum charges, credits, retries and routing fees need separate review. A returned label cannot prove which upstream model ran. The browser-based [Terminal](https://tokenta-check.toni-adreal-5851.chatgpt.site/terminal?src=github) also handles multi-model bills, price references and a local report assistant.
 
 ### Provider documentation
 

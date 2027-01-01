@@ -10,9 +10,14 @@ function calculate(){
  set("#normal",digits(10000-count));set("#reads",digits(count));set("#readout",digits(count));
  set("#share",range.value+"%");set("#costin",usd(fresh));set("#costread",usd(cache));
  set("#estimate",usd(total));set("#ticker",usd(total));set("#saved",usd(24000-total));
+ const perThousand=BigInt(24000-total)*1000n;
+ const digitsUSD=perThousand.toString().padStart(7,"0");
+ set("#volume","$"+digitsUSD.slice(0,-6)+"."+digitsUSD.slice(-6).replace(/0+$/,"").padEnd(2,"0"));
  document.querySelectorAll(".graph span").forEach((e,i)=>e.style.width=([fresh,cache,out][i]/24000*100)+"%");
  const link=find("#receipt a"),next=new URL(link.href);
  next.searchParams.set("cache",range.value);
+ if(perThousand>0n)next.searchParams.set("view","volume");else next.searchParams.delete("view");
+ link.textContent=perThousand>0n?"Inspect the repeated difference ↗":"Inspect the matching amounts ↗";
  if(on)next.searchParams.delete("regular");else next.searchParams.set("regular","1");
  link.href=next.href;
 }
