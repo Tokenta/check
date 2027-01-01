@@ -8,6 +8,8 @@
 
 ## Why did the bill go up?
 
+[Match two CSV or TSV exports by model](https://tokenta.github.io/check/Tokenta-Compare.html). Save the page as one HTML file to work offline. Select the two relevant columns in each file. Confirm missing and repeated labels before aggregating. Export the comparison to CSV or print a copy. Model labels and dollar values stay in the tab.
+
 [Compare two billing periods](<https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=models&src=github>) in the free web tool. Paste model names and two USD totals per model. In the example, a $680 increase and an $80 decrease explain a $600 rise. [Compare itemized bills](<https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=lines&src=github>) to separate rate and usage changes from the remaining difference. The comparison runs locally in your browser.
 
 ## Use the calculator
