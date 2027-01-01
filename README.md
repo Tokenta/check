@@ -36,6 +36,28 @@ node check.mjs examples/cache.json --input 2 --read 0.50 --output 8 --billed 0.0
 
 For your own file use `usage.json` or `usage.jsonl`. Set `--write` for cache writes. A mismatch is reported as billed minus estimate. Output excludes model names, prompts, request identifiers and reply text. Review amounts and counts before sharing.
 
+## Reproduce a cache pricing question
+
+For a bill of $0.018, which whole-token mix of regular and discounted reads would reproduce it? Keep the reported counts intact and try this command.
+
+```sh
+node check.mjs --example --billed 0.018
+```
+
+With the example rates, pricing 4,000 of 8,000 reads at the cache rate would give $0.018. This is a hypothesis. The provider must confirm the actual applied rate. The JSON export keeps the reported counts and estimate separate from `cacheScenario`. A non-integer solution reports its two neighbors. If the total is beyond both endpoints, look for fees or differences in the pricing period.
+
+For a planned workload, the [prompt cache calculator](https://tokenta.toni-adreal-5851.chatgpt.site/cache-pricing?src=github) shows the first read count that pays for the write premium and storage costs.
+
+### Cache writes on compatible gateways
+
+A record can report `cache_creation_tokens` or `cache_write_tokens` in `input_tokens_details` or `prompt_tokens_details`. For these two inclusive formats, writes are part of the input total. Check your provider's convention before using it. When both fields agree, count them once. A conflicting or unknown cache breakdown stops the estimate.
+
+```sh
+node check.mjs examples/cache-writes.json --input 2 --write 6 --output 8 --billed 0.034
+```
+
+Here 7,500 regular tokens cost $0.015, 2,500 writes cost $0.015 and 500 output tokens cost $0.004. Together they match $0.034. Counting every input at the regular rate would miss $0.010. This fixture is fictional and uses illustrative prices.
+
 ## Input formats
 
 | Usage format | Accounting |

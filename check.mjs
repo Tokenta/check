@@ -51,7 +51,13 @@ function readUsage(entry) {
       [r.content, r.output].some(a => Array.isArray(a) &&
         a.some(x => ["server_tool_use","web_search_call","file_search_call","image_generation_call","code_interpreter_call"].includes(x?.type))))
     fail("Separate tools, audio and other non-text charges before comparing.")
-  if (anthropic && ["cached_tokens","cache_write_tokens"].some(k => own(d,k)))
+  const unknownCache=(obj,allowed)=>Object.keys(obj).some(k=>/cach(?:e|ing)/i.test(k)&&!allowed.includes(k))
+  if (unknownCache(u,gem?["cachedContentTokenCount","cacheTokensDetails"]:anthropic?["cache_creation","cache_creation_input_tokens","cache_read_input_tokens"]:chat?["prompt_cache_hit_tokens","prompt_cache_miss_tokens"]:[]) ||
+      unknownCache(d,(anthropic||gem)?[]:["cached_tokens","cache_write_tokens","cache_creation_tokens","cache_write_tokens_details"]) ||
+      unknownCache(o,[]) || (r.object==="response" && anthropic) || (chat && own(u,"output_tokens_details")) ||
+      (!chat && own(u,"completion_tokens_details")) || (own(u,"cache_creation")&&!object(u.cache_creation)))
+    fail("Unknown or mixed cache format. Confirm which counts are included in input.")
+  if (anthropic && ["cached_tokens","cache_write_tokens","cache_creation_tokens"].some(k => own(d,k)))
     fail("Cache counts mix inclusive and separate formats.")
   const regularOrTotal = count(gem ? u.promptTokenCount : chat ? u.prompt_tokens : u.input_tokens)
   const cached = count(gem ? u.cachedContentTokenCount : anthropic ? u.cache_read_input_tokens :
@@ -63,17 +69,24 @@ function readUsage(entry) {
   const fast = count(lifetime?.ttl_30m_tokens,0)
   const slow = count(lifetime?.ttl_12h_tokens,0)
   if (fast && slow) fail("Separate cache-write durations before pricing.")
-  const written = count(anthropic ? u.cache_creation_input_tokens : d.cache_write_tokens, fast+slow)
+  if (own(d,"cache_write_tokens") && own(d,"cache_creation_tokens") && d.cache_write_tokens!==d.cache_creation_tokens)
+    fail("Cache write and creation counts disagree. Check the original usage.")
+  const writeCount = own(d,"cache_write_tokens") ? d.cache_write_tokens : d.cache_creation_tokens
+  if (lifetime && !Object.keys(lifetime).length && writeCount===undefined)
+    fail("Empty cache-write breakdown. Confirm the total.")
+  const split = u.cache_creation
+  const a = count(split?.ephemeral_1h_input_tokens, 0)
+  const b = count(split?.ephemeral_5m_input_tokens, 0)
+  if (split && !Object.keys(split).length && u.cache_creation_input_tokens===undefined)
+    fail("Empty cache-write breakdown. Confirm the total.")
+  const written = count(anthropic ? u.cache_creation_input_tokens : writeCount, anthropic?a+b:fast+slow)
   if (lifetime && fast+slow!==written) fail("Cache-write subtotals do not add up.")
   let tier=written ? (fast?"30m":slow?"12h":"unspecified") : ""
   const fresh = regularOrTotal - (anthropic ? 0 : cached + written)
   const out = count(gem ? u.candidatesTokenCount : chat ? u.completion_tokens : u.output_tokens) +
     (gem ? count(u.thoughtsTokenCount, 0) : 0)
-  const split = u.cache_creation
   if (split != null) {
     if (!object(split) || Object.keys(split).some(k=>!["ephemeral_1h_input_tokens","ephemeral_5m_input_tokens"].includes(k))) fail("Invalid cache-write breakdown.")
-    const a = count(split.ephemeral_1h_input_tokens, 0)
-    const b = count(split.ephemeral_5m_input_tokens, 0)
     if (a && b) fail("Check the two cache-write durations separately.")
     if (a||b) tier=a?"1h":"5m"
     if (a + b !== written) fail("Confirm the total cache-write count.")
@@ -146,6 +159,25 @@ function usd(v) {
   const s = (v < 0n ? -v : v).toString().padStart(13,"0")
   return (v < 0n ? "-" : "") + s.slice(0,-12) + "." + s.slice(-12).replace(/0+$/,"").padEnd(2,"0")
 }
+// Calculate which whole number of cache reads would match the charge.
+// Inputs are integer trillionths of USD, so we never round a fractional match.
+function eligibility(reads, all, full, bill) {
+  if (!reads || full===null || bill===null || full===all) return null
+  const n = BigInt(reads)
+  const base = {hypothesisOnly:true,reportedReads:reads}
+  if ((bill<full && bill<all) || (bill>full && bill>all)) {
+    const direction = bill>full ? "above" : "below"
+    return {...base, kind:"outside",direction,
+      note:"The charge is "+direction+" both estimates. Changing cache eligibility alone cannot explain it."}
+  }
+  const delta=full-all, steps=(full-bill)*n
+  const low=Number(steps/delta)
+  const text=v=>v.toLocaleString("en-US")
+  if (steps%delta!==0n) return {...base, kind:"between",low,high:low+1,
+    note:"The charge falls between "+text(low)+" and "+text(low+1)+" eligible reads. Check rounding on the bill."}
+  return {...base,kind:"exact",eligibleReads:low,
+    note:"Pricing "+text(low)+" of "+text(reads)+" reads at the cache rate would match this charge. Confirm eligibility with the provider."}
+}
 function compare(text, rates) {
   const rows = parseUsage(text)
   const lines = []
@@ -174,7 +206,8 @@ function compare(text, rates) {
     question = "The charge matches full-price input. Did the cached rate apply to this usage?"
   return {calls:rows.length, format:rows[0].format, lines, estimateUSD:usd(estimate),
     billedUSD:billed === null ? null : usd(billed), differenceUSD:delta === null ? null : usd(delta),
-    fullRateReadsUSD:other === null ? null : usd(other), next:question}
+    fullRateReadsUSD:other === null ? null : usd(other), next:question,
+    cacheScenario:eligibility(reads,estimate,other,billed)}
 }
 // End of shared calculator
 import {readFileSync, statSync} from "node:fs"
@@ -195,8 +228,11 @@ function main(args) {
   const file = args.shift()
   const rates = file === "--example" ? {...demoRates} : {}
   let json = false
+  const used=new Set()
   while (args.length) {
     const k = args.shift()
+    if (used.has(k)) fail("Duplicate argument. Specify each rate or flag only once.")
+    used.add(k)
     if (k === "--json") { json = true; continue }
     if (!["--input","--output","--read","--write","--billed"].includes(k) || !args.length)
       fail("Unknown or incomplete argument. Run node check.mjs --help.")
@@ -223,7 +259,9 @@ function main(args) {
     console.log("Billed USD         " + result.billedUSD)
     console.log("Billed − estimate  " + result.differenceUSD)
   }
-  console.log("\n" + result.next + "\n")
+  console.log("\n" + result.next)
+  if (result.cacheScenario) console.log("Hypothesis: " + result.cacheScenario.note)
+  console.log()
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try { main(process.argv.slice(2)) }

@@ -91,3 +91,60 @@ for(const [name,v] of Object.entries({
  "two detail fields":{...c.usage,input_tokens_details:{cached_tokens:0}},
  "Gemini image":{...g,candidates:[{content:{parts:[{inlineData:{mimeType:"image/png"}}]}}]}
 }))test("decline "+name,()=>assert.throws(()=>run(v,{...demoRates,write:"2.50"})))
+
+const mix=(billed,over={}) => run(demo,{...demoRates,billed,...over}).cacheScenario
+test("show one exact hypothesis, without editing reported reads",()=>{
+ assert.equal(mix("0.018").eligibleReads,4000)
+ assert.equal(mix("0.0179985").eligibleReads,4001)
+ assert.equal(mix("0.0179985").reportedReads,8000)
+ assert.equal(mix("0.0179985").hypothesisOnly,true)
+ assert.equal(mix("0.012").eligibleReads,8000)
+ assert.equal(mix("0.024").eligibleReads,0)
+})
+test("fractional reads keep their adjacent bounds",()=>{
+ const x=mix("0.0180001")
+ assert.equal(x.kind,"between");assert.equal(x.low,3999);assert.equal(x.high,4000)
+})
+test("outside the range, equal rates and missing bills",()=>{
+ assert.equal(mix(".0300").direction,"above");assert.equal(mix("0").direction,"below")
+ assert.equal(mix("0.01",{read:"2"}),null);assert.equal(mix(""),null)
+})
+test("general solution accounts for expensive cache reads",()=>{
+ assert.equal(mix(".032",{read:"4"}).eligibleReads,4000)
+ assert.equal(mix(".03200001",{read:"4"}).low,4000)
+})
+test("smallest USD amount keeps a one-token solution",()=>{
+ const raw={input_tokens:1,output_tokens:0,input_tokens_details:{cached_tokens:1}}
+ const rates={input:".000001",read:"0",billed:".000000000001"}
+ assert.equal(run(raw,rates).cacheScenario.eligibleReads,0)
+ assert.equal(run(raw,{...rates,billed:"0"}).cacheScenario.eligibleReads,1)
+})
+const gw=(values,fmt="responses")=>fmt==="responses"?{object:"response",usage:{input_tokens:10000,output_tokens:500,input_tokens_details:values}}:{usage:{prompt_tokens:10000,completion_tokens:500,prompt_tokens_details:values}}
+const rate={input:"2",output:"8",read:"0.5",write:"6",billed:"0.034"}
+for(const fmt of ["responses","chat"]){
+ for(const values of [{cache_creation_tokens:2500},{cache_write_tokens:2500},{cache_creation_tokens:2500,cache_write_tokens:2500},{cache_creation_tokens:2500,cache_write_tokens_details:{ttl_30m_tokens:2500}}]){
+  test(fmt+" cache writes counted once "+JSON.stringify(values),()=>{
+   const t=run(gw(values,fmt),rate)
+   assert.equal(t.estimateUSD,"0.034");assert.deepEqual(t.lines.map(x=>x.tokens),[7500,2500,500])
+  })
+ }
+ for(const values of [{cache_creation_tokens:2500,cache_write_tokens:0},{cache_creation_tokens:0,cache_write_tokens:2500},{cache_creation_tokens:2500,cache_write_tokens:null},{cache_creation_tokens:"2500"},{cache_creation_tokens:null},{cache_creation_tokens:0.5},{cache_creation_tokens:2500,cache_write_tokens_details:{ttl_12h_tokens:2250}},{cache_creation_tokens:2500,cached_tokens:7900},{cache_creation_input_tokens:80},{cache_write_tokens_details:{}},{cacheCreationTokens:50}])
+  test(fmt+" refuse unsafe cache split "+JSON.stringify(values),()=>assert.throws(()=>run(gw(values,fmt),rate)))
+}
+test("deduce separate writes only from recognized subtotals",()=>{
+ const x=run({usage:{input_tokens:7500,output_tokens:500,cache_creation:{ephemeral_1h_input_tokens:2500}}},rate)
+ assert.equal(x.estimateUSD,"0.034")
+})
+test("CLI declines duplicate rates",()=>{
+ const p=spawnSync(process.execPath,["check.mjs","--example","--input","2","--input","3"],{encoding:"utf8"})
+ assert.equal(p.status,2);assert.match(p.stderr,/Duplicate/)
+})
+test("all 8,001 cache eligibility counts round-trip",()=>{
+ const raw=JSON.stringify(demo)
+ for(let i=0;i<=8000;i++){
+  const billed="0."+String(24000000000-1500000*i).padStart(12,"0")
+  const r=compare(raw,{...demoRates,billed})
+  assert.equal(r.cacheScenario.eligibleReads,i)
+  assert.equal(r.estimateUSD,"0.012")
+ }
+})

@@ -1,0 +1,12 @@
+{
+  "object": "response",
+  "model": "illustrative",
+  "usage": {
+    "input_tokens": 10000,
+    "input_tokens_details": {
+      "cache_creation_tokens": 2500
+    },
+    "output_tokens": 500,
+    "total_tokens": 10500
+  }
+}
