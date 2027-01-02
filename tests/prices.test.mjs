@@ -1,7 +1,9 @@
 import {test} from "node:test"
 import assert from "node:assert/strict"
 import {spawnSync} from "node:child_process"
+import {fileURLToPath} from "node:url"
 import {compare, demo, demoRates} from "../check.mjs"
+const cli = fileURLToPath(new URL("../check.mjs", import.meta.url))
 const run = (obj, rates=demoRates) => compare(JSON.stringify(obj), rates)
 const a = {model:"demo", usage:{input_tokens:2000,output_tokens:500,cache_read_input_tokens:8000,cache_creation_input_tokens:0}}
 const g = {modelVersion:"demo",usageMetadata:{promptTokenCount:10000,cachedContentTokenCount:8000,candidatesTokenCount:400,thoughtsTokenCount:100,totalTokenCount:10500}}
@@ -58,12 +60,12 @@ for(const b of ["",null,"1e2","0.0000001","-1","12,345"]) test("reject missing o
 test("error does not copy content",()=>assert.throws(()=>compare("private-data{",demoRates),e=>!/private-data/.test(e.message)))
 test("size limit",()=>assert.throws(()=>compare("[]".padEnd(1048577),demoRates)))
 test("CLI errors exit with a nonzero code and no private text",()=>{
-  const bad=spawnSync(process.execPath,["check.mjs","private-name.json"],{encoding:"utf8"})
+  const bad=spawnSync(process.execPath,[cli,"private-name.json"],{encoding:"utf8"})
   assert.equal(bad.status,2)
   assert.doesNotMatch(bad.stderr,/private-name/)
 })
 test("CLI JSON",()=>{
-  const p=spawnSync(process.execPath,["check.mjs","--example","--json"],{encoding:"utf8"})
+  const p=spawnSync(process.execPath,[cli,"--example","--json"],{encoding:"utf8"})
   assert.equal(p.status,0)
   assert.deepEqual(JSON.parse(p.stdout),run(c))
 })
@@ -136,7 +138,7 @@ test("deduce separate writes only from recognized subtotals",()=>{
  assert.equal(x.estimateUSD,"0.034")
 })
 test("CLI declines duplicate rates",()=>{
- const p=spawnSync(process.execPath,["check.mjs","--example","--input","2","--input","3"],{encoding:"utf8"})
+ const p=spawnSync(process.execPath,[cli,"--example","--input","2","--input","3"],{encoding:"utf8"})
  assert.equal(p.status,2);assert.match(p.stderr,/Duplicate/)
 })
 test("all 8,001 cache eligibility counts round-trip",()=>{
