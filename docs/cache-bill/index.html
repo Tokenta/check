@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Prompt cache billing calculator · How much of the discount appeared? | Tokenta</title>
+<meta name="description" content="Compare an API input charge with cached and regular token rates. Estimate how many cache reads would explain the bill and draft a question for support. Works offline.">
+<link rel="canonical" href="https://tokenta.github.io/check/cache-bill/">
+<link rel="sitemap" type="application/xml" href="https://tokenta.github.io/check/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tokenta cache bill calculator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","isAccessibleForFree":true,"url":"https://tokenta.github.io/check/cache-bill/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Inter,Arial,sans-serif;letter-spacing:-.015em;background:#0b0b0c;color:#f6f6f8}main,nav,footer{width:min(1120px,90vw);margin:auto}
+nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}nav,footer{min-height:80px;padding:18px 0}nav{border-bottom:1px solid #ffffff26}nav b{letter-spacing:.08em;font-size:18px}footer{border-top:1px solid #ffffff25;margin-top:56px}
+a{color:inherit;text-underline-offset:4px}button,input{font:inherit;color:inherit;border:1px solid #ffffff33;border-radius:7px;background:none;padding:11px 14px}button,a{cursor:pointer}button:hover{border-color:currentColor}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid #7da2fe;outline-offset:3px}header{padding:56px 0 22px}small{font:500 12px/1.5 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(39px,6vw,80px);font-weight:520;line-height:1.03;letter-spacing:-.067em;margin:16px 0 18px;max-width:18ch}em{font-family:Georgia,serif;font-weight:400}h2{font-size:clamp(25px,2.4vw,34px);line-height:1.14;letter-spacing:-.05em;margin-bottom:14px}p{max-width:68ch;margin:12px 0 18px;color:#c5c6cc}
+.layout{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}section,aside{min-width:0;padding:clamp(20px,2.7vw,36px);border:1px solid #ffffff29;border-radius:18px;background:#131416}
+aside{color:#15161a;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 85% 1%,#fff,#d0d2d7 80%)}aside p{color:#323339;font-size:15px}
+input{width:100%;font:500 19px/1.25 Consolas,monospace;background:#0c0d10;margin-top:5px;font-variant-numeric:tabular-nums}label{display:block;font-size:14px;margin:12px 0;color:#dedfe3}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.line button{padding:5px 11px;font-size:14px}.line+label{margin-top:25px}
+#gap{display:block;font:520 clamp(42px,5vw,66px)/1.25 Inter,Arial,sans-serif;letter-spacing:-.06em;overflow-wrap:anywhere}dl{margin:24px 0}dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #15171a29;padding:12px 0;flex-wrap:wrap}dd{font:600 16px/1.5 Consolas,monospace;margin:0;overflow-wrap:anywhere}#copy{background:#18191c;color:white}#notice{min-height:24px;font-size:14px}#ask{overflow-wrap:anywhere}
+article{max-width:760px;padding-top:52px}article h3{margin-top:26px}article a{display:inline-block;margin:0 15px 12px 0}details{margin-top:16px}summary{cursor:pointer}#source{color:#ccced2}button:disabled{opacity:.55;cursor:default}
+@media(max-width:800px){.layout{grid-template-columns:1fr}header{padding-top:35px}.fields{gap:7px}.fields label{display:grid;align-content:space-between;min-width:0}nav,footer{font-size:14px}input{min-width:0;font-size:16px}.line{gap:8px}.line small{width:100%}}
+@media print{body,section,aside{background:white;color:black}p,aside p,label,input,#source{color:black;background:none}button,nav,footer,article a{display:none}.layout{display:block}main{width:100%}section,aside{break-inside:avoid;padding:10px}header{padding:0}article{padding-top:12px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<nav><b>TOKENTA</b><a href="https://tokenta.github.io/check/">Free API tools ↗</a></nav>
+<main>
+<header><small>01 &nbsp; / &nbsp; API bill calculator</small><h1>Did the cache discount <em>show up?</em></h1>
+<p>Check one model, one rate tier and one billing period. Use the input charge alone. Exclude output, cache writes, storage, tax and credits. Your numbers stay in this tab.</p></header>
+<div class="layout">
+<section aria-label="Input charge">
+<div class="line"><small id="source">Illustrative example</small><button id="demo">Example</button><button id="clear">Clear</button></div>
+<label>All input tokens, including reads<input id="all" inputmode="numeric" autocomplete="off" maxlength="13" value="600000000"></label>
+<label>Of those, reported cache reads<input id="reads" inputmode="numeric" autocomplete="off" maxlength="13" value="480000000"></label>
+<div class="fields"><label>Regular USD / million<input id="reg" inputmode="decimal" autocomplete="off" maxlength="14" value="2"></label><label>Cached USD / million<input id="low" inputmode="decimal" autocomplete="off" maxlength="14" value="0.50"></label></div>
+<label>Invoiced input charge in USD<input id="paid" inputmode="decimal" autocomplete="off" maxlength="16" value="620"></label>
+<details><summary>How to count input tokens</summary><p>If the usage total includes cache reads, enter it as printed. If your export lists separate uncached inputs and cache reads, add them once. Leave cache creation and writes out of both counts and the charge.</p></details>
+</section>
+<aside aria-live="polite">
+<small>Invoiced minus estimated</small>
+<strong id="gap">—</strong><p id="note">Estimates assume all reported reads qualify.</p>
+<dl><div><dt>At regular price</dt><dd id="full">—</dd></div><div><dt>With all reads discounted</dt><dd id="expected">—</dd></div><div><dt>Reported reads needed to match</dt><dd id="share">—</dd></div></dl>
+<h3>Ask your provider</h3><p id="ask">Complete the fields to prepare your question.</p>
+<button id="copy" disabled>Copy question</button> <button id="print">Print</button>
+<div id="notice" role="status"></div>
+</aside>
+</div>
+<article><h2>What would explain $140?</h2>
+<p>In the example, 600 million tokens at $2 per million would cost $1,200. Discounting 480 million reads at $0.50 brings that down to $480. A $620 line would fit about 80.56% of the reported reads receiving the discount. The invoice alone cannot tell you whether that happened.</p>
+<h3>Check the scope before disputing a charge</h3>
+<p>Confirm the rate effective on the invoice date and the number of eligible reads. If you only have the total bill, separate output and other fees first. A small difference may reflect rounding. Ask your provider the question above for free.</p>
+<a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=lines&amp;src=github">Compare two itemized bills ↗</a>
+<h3>Need a written breakdown?</h3>
+<p>If the difference persists and your team needs a documented calculation, see the example first. Human review is optional. Tokenta confirms the scope and date by email before invoicing. There is no guarantee of recovery.</p>
+<a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/sample?src=github">Sample report ↗</a>
+<a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/review?src=github#contact">One model · $49 ↗</a>
+<a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/review?plan=batch&amp;src=github#contact">Up to three on one bill · $149 ↗</a>
+</article></main>
+<footer><span>Free tool · No sign-in or API key</span><a href="https://github.com/Tokenta/check/tree/main/docs/cache-bill">Source &amp; offline HTML ↗</a></footer>
+<script>
+"use strict";
+function calculate(raw){
+ const [a,r,p,q,b]=raw.map(x=>x.trim());
+ if(![a,r].every(x=>/^\d{1,13}$/.test(x)))throw Error("Enter whole token counts without commas, up to 13 digits.");
+ if(![p,q,b].every(x=>/^\d{1,9}(?:\.\d{1,6})?$/.test(x)))throw Error("Enter USD amounts with up to nine whole digits and six decimal places. Use 0 for a known zero.");
+ const n=BigInt(a),reads=BigInt(r),micro=x=>{const [h,t=""]=x.split(".");return BigInt(h+t.padEnd(6,"0"))};
+ if(!n||reads>n)throw Error("Total inputs must be positive and include every cache read.");
+ const base=micro(p),cached=micro(q);
+ if(cached>base)throw Error("This discount check needs a cached rate at or below the regular price.");
+ const full=n*base,benefit=reads*(base-cached),expected=full-benefit,paid=micro(b)*1000000n,d=paid-expected;
+ const dollars=v=>{const m=v<0n?-v:v,h=String(m/1000000000000n).replace(/\B(?=(\d{3})+(?!\d))/g,","),t=String(m%1000000000000n).padStart(12,"0").replace(/0+$/,"").padEnd(2,"0");return(v<0n?"−":"")+"$"+h+"."+t};
+ const possible=benefit>0n&&paid>=expected&&paid<=full;
+ const share=possible?(Number(((full-paid)*10000n+benefit/2n)/benefit)/100).toFixed(2)+"%":benefit===0n?"No discount to test":"Outside range";
+ const note=d===0n?"The entered rates and counts reproduce the input charge.":benefit===0n?"Changing read eligibility cannot explain this gap. Check your other charges and rate tier.":possible?"A partial discount could explain this difference. Only your provider can confirm eligibility.":"The charge falls outside the two estimates. Check the units, dates and other fees first.";
+ const ask="For this billing period I have "+n+" total input tokens, including "+reads+" cache reads. At $"+p+" regular and $"+q+" cached per million, I estimate "+dollars(expected)+" for input. My input line shows "+dollars(paid)+". Could you confirm the eligible read count, rates and any adjustments for this line?";
+ return {full:dollars(full),expected:dollars(expected),gap:(d>0n?"+":"")+dollars(d),share,note,ask};
+}
+const $=id=>document.getElementById(id),fields=["all","reads","reg","low","paid"].map($);
+function show(){
+ $("notice").textContent="";
+ try{const res=calculate(fields.map(el=>el.value));for(const k of Object.keys(res))$(k).textContent=res[k];$("copy").disabled=false}
+ catch(error){for(const k of ["gap","share","full","expected"])$(k).textContent="—";$("note").textContent=error.message;$("ask").textContent="Complete the fields to prepare your question.";$("copy").disabled=true}
+}
+fields.forEach(el=>el.addEventListener("input",()=>{$("source").textContent="Your comparison";show()}));
+$("clear").onclick=()=>{fields.forEach(el=>el.value="");$("source").textContent="Your comparison";show();fields[0].focus()};
+$("demo").onclick=()=>{fields.forEach(el=>el.value=el.defaultValue);$("source").textContent="Illustrative example";show()};
+$("print").onclick=()=>window.print();
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("ask").textContent);$("notice").textContent="Copied locally. Review before sending."}catch{$("notice").textContent="Select the question above and copy it manually."}};
+show();
+</script>
+</body></html>

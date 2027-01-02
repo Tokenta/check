@@ -2,6 +2,8 @@
 
 [![Tokenta Terminal, a silver marble mark on a charcoal background](docs/cover.jpg)](https://tokenta-check.toni-adreal-5851.chatgpt.site/check?example=billing&src=github)
 
+**Did the cache discount show up on your bill?** [Check a monthly input line](https://tokenta.github.io/check/cache-bill/) in your browser. The example shows how a $620 charge compares with a $480 estimate, what share of reads would fit, and which question to ask. Save [the HTML file](docs/cache-bill/index.html) to run it offline. No inputs leave your device.
+
 **Should 8,000 cache reads get a discount?** Run the same 10,000-token request with two rates. Then check your own bill locally.
 
 [Interactive example](https://tokenta.github.io/check/#example) · [Open the offline calculator](https://tokenta.github.io/check/Tokenta-Check.html) · [Download HTML](https://github.com/Tokenta/check/releases/latest/download/Tokenta-Check.html) · [Terminal](https://tokenta-check.toni-adreal-5851.chatgpt.site/terminal?src=github)
