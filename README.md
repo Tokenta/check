@@ -1,5 +1,7 @@
 # Tokenta Check
 
+**Is your AI dashboard counting the same request twice?** [Check for overlapping framework and SDK costs](https://tokenta.github.io/check/trace-cost/). Compare up to 500 redacted rows with a provider usage charge. The calculation runs locally.
+
 [Open Tokenta Terminal](https://terminal.tokenta.space/terminal/reconcile?src=github) · [Read the six-page bill example](https://tokenta.space/media/Tokenta-API-Bill.pdf) · [Request a written review](https://tokenta.space/review?src=github)
 
 **DeepSeek Flash billing.** [Check a fictional two-line bill](https://tokenta.github.io/check/guide/#deepseek) with different peak and off-peak prices. [Open the example directly](https://tokenta.github.io/check/reconcile/#deepseek) or [download the CSV](docs/guide/deepseek-example.csv). Verify your own rate card for the period.

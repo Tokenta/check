@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Is your AI dashboard counting the same call twice? | Tokenta</title>
+<meta name="description" content="Check for duplicate API costs across framework and SDK traces. Compare a paired-call estimate with your provider bill privately in the browser.">
+<link rel="canonical" href="https://tokenta.github.io/check/trace-cost/">
+<meta property="og:title" content="One model call. Two cost entries.">
+<meta property="og:image" content="https://tokenta.github.io/check/cover.jpg">
+<link rel="sitemap" type="application/xml" href="https://tokenta.github.io/check/sitemap.xml">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../project.css">
+<link rel="stylesheet" href="view.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","applicationCategory":"DeveloperApplication","operatingSystem":"Any","name":"Tokenta Trace Cost Check","url":"https://tokenta.github.io/check/trace-cost/","isAccessibleForFree":true}</script>
+<script type="module" src="view.mjs"></script>
+</head><body>
+<header><nav class="bound"><a class="logo" href="../"><img src="../logo.svg" width="146" height="25" alt="Tokenta"></a><a href="#method">Method</a><a class="header-link" href="../reconcile/">Check a bill</a></nav></header>
+<main class="bound">
+<section class="opening">
+ <div><div class="tag">Trace cost check &nbsp; / &nbsp; USD</div>
+ <h1>One call.<br><i>Counted twice?</i></h1>
+ <p>Both your AI framework and its SDK can record the same model call. See how much that could add to your dashboard before you question the invoice.</p>
+ </div>
+ <div class="example-note"><small>Fictional example</small><p>A dashboard shows <b>$0.66</b> against a <b>$0.30</b> bill. Two matching pairs explain <b>$0.30</b> of the gap. That leaves <b>$0.06</b> to investigate.</p></div>
+</section>
+<noscript>Enable JavaScript for local calculations. The example and method are available below.</noscript>
+<section class="desk" aria-label="Local trace comparison">
+ <div class="pad">
+  <div class="tools"><small id="mode">Example</small><button type="button" id="demo">Load example</button><button type="button" id="clear">Clear</button></div>
+  <label for="rows">Redacted rows</label>
+  <p id="help">Use a label like C1 for one confirmed provider call. Give each retry a new label. No real IDs, credentials or raw logs.</p>
+  <textarea id="rows" autocorrect="off" spellcheck="false" autocomplete="off" aria-describedby="help" rows="7" wrap="off" placeholder="call,layer,usd"></textarea>
+  <label for="bill">Provider usage charge <span>USD, optional</span></label>
+  <input id="bill" type="text" inputmode="decimal" autocomplete="off" placeholder="Leave blank if unknown">
+  <p>Calculations stay in this tab. Up to 500 rows.</p>
+ </div>
+ <div class="receipt">
+  <small>After matching exact pairs</small>
+  <div id="result" aria-live="polite" aria-atomic="true"></div>
+  <div id="breakdown" hidden>
+   <div class="entry"><span>All trace entries</span><strong id="total"></strong></div>
+   <div class="entry"><span>Possible overlap</span><strong id="overlap"></strong></div>
+   <div class="entry"><span>Provider charge</span><strong id="actual"></strong></div>
+   <div class="entry"><span>Estimate less charge</span><strong id="gap"></strong></div>
+   <p id="advice"></p>
+   <button type="button" id="copy">Copy a question for engineering</button>
+   <p id="copied" role="status"></p>
+  </div>
+ </div>
+</section>
+<section id="evidence" hidden><div class="tools"><small>Call by call</small><span id="count"></span></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Amounts by call in USD"><table><thead><tr><th>Label</th><th>Framework</th><th>SDK</th><th>Match</th></tr></thead><tbody id="body"></tbody></table></div>
+</section>
+<section id="method"><h2>Which entries belong together?</h2>
+ <div class="how"><article><small>01 / Match the call</small><p>Use one provider, model, currency and period. Confirm a single provider request in your private records. Replace its identifier with the same local label in both layers. A shared trace, price or timestamp alone is insufficient.</p></article>
+ <article><small>02 / Compare the cost</small><p>Paste comma or tab separated columns named <code>call,layer,usd</code>. Use <code>framework</code> or <code>sdk</code> and plain USD amounts per call. Keep one row per layer. Exclude rollups, fees, tax and credits.</p></article>
+ <article><small>03 / Check the gap</small><p>Only equal amounts under the same label count as a possible overlap. We keep both amounts when they differ. Confirm whether your dashboard already removes duplicates. This check cannot establish a provider overcharge.</p></article></div>
+ <p class="reading">Examples from public issue reports about tracing in <a href="https://github.com/traceroot-ai/traceroot-ts/issues/266">LangChain and OpenAI</a> and <a href="https://github.com/Agenta-AI/agenta/issues/9099">frameworks using the Anthropic SDK</a>. Behavior varies by integration and version.</p>
+</section>
+<section class="end"><h2>Still seeing a difference?</h2><p>First compare the underlying usage with your rate card for free. If finance needs a written reconciliation, a single model costs $49. A workbook for up to three models on one bill costs $149. We confirm scope and timing before invoicing.</p>
+ <div class="tools"><a class="primary" href="https://terminal.tokenta.space/terminal/reconcile?src=trace-cost">Compare usage free</a><a href="https://tokenta.space/review?src=trace-cost">See written reviews</a></div>
+</section>
+</main><footer class="bound"><span>Tokenta Check</span><a href="../guide/#invoice">Paying an invoice</a><a href="../guide/#terms">Terms</a><a href="https://github.com/Tokenta/check/tree/main/docs/trace-cost">Source</a></footer>
+</body></html>

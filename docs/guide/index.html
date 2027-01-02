@@ -75,6 +75,7 @@
 <section id="cache-reads-and-writes" class="chapter">
  <div class="label">Debugging &nbsp; / &nbsp; OpenRouter usage <span>Test data</span></div>
  <h2>Did your code count cached input twice?</h2>
+ <p>If your whole dashboard looks close to double the invoice, first <a href="../trace-cost/">check for duplicate framework and SDK entries</a>. A single request can appear in two layers.</p>
  <p>Try a single fictional request before sharing a real trace. In this example, the prompt total includes both cache reads and writes. The fields are described in the <a href="https://openrouter.ai/docs/cookbook/administration/usage-accounting" rel="noreferrer">OpenRouter usage reference</a>. Check the conventions for your own provider first.</p>
  <p>Of 10,000 prompt tokens, 8,000 were read from cache and 1,000 were written. That leaves 1,000 at the regular rate. The model returned 500 tokens.</p>
  <div class="checks">
