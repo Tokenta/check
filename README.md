@@ -1,5 +1,7 @@
 # Tokenta Check
 
+**DeepSeek Flash billing.** [Check a fictional two-line bill](https://tokenta.github.io/check/guide/#deepseek) with different peak and off-peak prices. [Open the example directly](https://tokenta.github.io/check/reconcile/#deepseek) or [download the CSV](docs/guide/deepseek-example.csv). Verify your own rate card for the period.
+
 [![Tokenta Terminal, a silver marble mark on a charcoal background](docs/cover.jpg)](https://tokenta-check.toni-adreal-5851.chatgpt.site/check?example=billing&src=github)
 
 [Open the free reconciliation worksheet](https://tokenta.github.io/check/reconcile/) for up to 200 redacted CSV, JSON or JSONL records. It works in a single file and keeps your inputs in your browser. [Save it for offline use](docs/reconcile/index.html).

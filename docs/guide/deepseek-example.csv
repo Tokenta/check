@@ -1,0 +1,3 @@
+model,input_tokens,cache_reads,cache_writes,output_tokens,input_rate,read_rate,write_rate,output_rate,charged_usd
+deepseek-flash,1200000000,1000000000,0,20000000,0.30,0.006,,1.20,384
+deepseek-flash,600000000,500000000,0,10000000,0.15,0.003,,0.60,96

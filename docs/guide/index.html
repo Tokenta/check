@@ -87,6 +87,20 @@
  <div class="actions"><a class="primary" href="read-write.json" download>Download test JSON ↓</a><a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/check?src=github">Inspect a response</a></div>
  <p>Have an input-only line with no writes? <a href="../cache-bill/">Estimate the share of eligible cache reads</a> without uploading your records.</p>
 </section>
+<section id="deepseek" class="chapter">
+ <div class="label">DeepSeek Flash &nbsp; / &nbsp; Cache hits <span>Fictional bill</span></div>
+ <h2>Can the same usage cost $112.50 or $480?</h2>
+ <p>Suppose a reseller quotes $480 for two lines of text generation. That is what you get if every input token is charged as a cache miss. Applying separate hit and miss rates gives $112.50. Look for the cache fields before you dispute the bill.</p>
+ <div class="actions"><a class="primary" href="../reconcile/#deepseek">Try the two-line example</a><a href="deepseek-example.csv" download>Download sample CSV</a></div>
+ <p>The worksheet uses illustrative volumes and the <a href="https://api-docs.deepseek.com/quick_start/pricing/" rel="noreferrer">DeepSeek Flash rate table</a> checked January 2, 2027. All rates below are USD per million tokens. Verify the actual model, period, holiday schedule and reseller terms on your invoice.</p>
+ <div class="checks">
+  <p><b>Row 2 &nbsp; / &nbsp; Peak</b><br>200M misses at $0.30, 1,000M hits at $0.006 and 20M output tokens at $1.20 give $60 + $6 + $24 = <b>$90</b>.</p>
+  <p><b>Row 3 &nbsp; / &nbsp; Off-peak</b><br>100M misses at $0.15, 500M hits at $0.003 and 10M output tokens at $0.60 give $15 + $1.50 + $6 = <b>$22.50</b>.</p>
+ </div>
+ <p><b>Check the usage export.</b> The two <a href="https://api-docs.deepseek.com/guides/kv_cache/" rel="noreferrer">DeepSeek cache fields</a> <code>prompt_cache_hit_tokens</code> and <code>prompt_cache_miss_tokens</code> should add up to <code>prompt_tokens</code>. If your library also reports the same reads as <code>cached_tokens</code>, count them once. Split periods before applying rates.</p>
+ <p><b>Ask your provider</b><br>Which cache reads qualified in each pricing window, and which rates or other charges were applied?</p>
+ <p>The $367.50 gap is a scenario. It does not establish an overcharge or a refund. If your records still disagree, <a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/review?src=github" rel="noreferrer">see the $49 written review for one model</a>. We agree on scope and timing before invoicing. Keep keys, account details and logs private.</p>
+</section>
 <section id="changes" class="chapter"><div class="label">02 &nbsp; / &nbsp; Compare two bills <span>Worked example</span></div>
  <h2>Which model drove a $600 increase?</h2>
  <p>Suppose your bill went from $400 to $1,000. One model went up $680. Another fell $80. Sorting only by the net change hides that offset.</p>

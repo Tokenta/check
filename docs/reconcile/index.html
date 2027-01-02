@@ -26240,51 +26240,11 @@ function wt({ code: e, title: t, corner: n, children: r, sty: i = "" }) {
 		children: [/* @__PURE__ */ (0, L.jsxs)("header", { children: [/* @__PURE__ */ (0, L.jsxs)("h2", { children: [/* @__PURE__ */ (0, L.jsx)("span", { children: e }), t] }), n] }), r]
 	});
 }
-// tokenta-check/components/reconcile.tsx
-var Tt = (e) => (/* @__PURE__ */ new Date(e * 1e3)).toISOString().replace("T", " ").replace(/(?::00)?\.000Z$/, "");
-function Et({ groups: e, select: t }) {
-	let n = (0, x.useMemo)(() => it(e), [e]);
-	return n.length ? /* @__PURE__ */ (0, L.jsxs)("section", {
-		className: "csv-sums",
-		"aria-label": "Repeated models",
-		children: [/* @__PURE__ */ (0, L.jsxs)("div", { children: [/* @__PURE__ */ (0, L.jsx)("h2", { children: "Totals by model" }), /* @__PURE__ */ (0, L.jsx)("p", { children: "Each CSV row keeps its own prices. Select a model to inspect its first line." })] }), /* @__PURE__ */ (0, L.jsx)("div", { children: n.map((n) => /* @__PURE__ */ (0, L.jsxs)("button", {
-			type: "button",
-			onClick: () => t(e.findIndex((e) => e.csvLine === n.rows[0])),
-			children: [
-				/* @__PURE__ */ (0, L.jsxs)("span", { children: [/* @__PURE__ */ (0, L.jsx)("strong", { children: n.label }), /* @__PURE__ */ (0, L.jsxs)("small", { children: [n.lines, " invoice lines"] })] }),
-				/* @__PURE__ */ (0, L.jsxs)("span", { children: ["Charged", /* @__PURE__ */ (0, L.jsx)("b", { children: je(n.charge) })] }),
-				/* @__PURE__ */ (0, L.jsxs)("span", { children: ["Estimate", /* @__PURE__ */ (0, L.jsx)("b", { children: je(n.cost) })] }),
-				/* @__PURE__ */ (0, L.jsxs)("span", { children: ["Net", /* @__PURE__ */ (0, L.jsx)("b", { children: je(n.delta, !0) })] }),
-				/* @__PURE__ */ (0, L.jsxs)("span", { children: [n.missing ? n.missing + " incomplete" : n.above !== "0.00" && n.below !== "0.00" ? "Both directions" : "Review lines", /* @__PURE__ */ (0, L.jsx)("b", { children: n.missing ? "Check inputs" : je(n.above, !0) + " / " + je(n.below, !0) })] }),
-				/* @__PURE__ */ (0, L.jsx)(ae, {
-					size: 15,
-					"aria-hidden": "true"
-				})
-			]
-		}, n.label)) })]
-	}) : null;
-}
-function Dt({ sheet: e }) {
-	let t = e;
-	return /* @__PURE__ */ (0, L.jsxs)("section", {
-		className: "net-sheet",
-		"aria-label": "Comparison totals",
-		children: [
-			/* @__PURE__ */ (0, L.jsxs)("div", { children: [/* @__PURE__ */ (0, L.jsx)("span", { children: "Invoice total" }), /* @__PURE__ */ (0, L.jsx)("b", { children: /* @__PURE__ */ (0, L.jsx)(yt, { value: je(t.billed) }) })] }),
-			/* @__PURE__ */ (0, L.jsxs)("div", { children: [/* @__PURE__ */ (0, L.jsx)("span", { children: "Estimated cost" }), /* @__PURE__ */ (0, L.jsx)("b", { children: /* @__PURE__ */ (0, L.jsx)(yt, { value: je(t.estimated) }) })] }),
-			/* @__PURE__ */ (0, L.jsxs)("div", { children: [/* @__PURE__ */ (0, L.jsx)("span", { children: "Net difference" }), /* @__PURE__ */ (0, L.jsx)("b", { children: /* @__PURE__ */ (0, L.jsx)(yt, { value: je(t.difference, !0) }) })] }),
-			/* @__PURE__ */ (0, L.jsxs)("div", { children: [/* @__PURE__ */ (0, L.jsx)("span", { children: "Compared" }), /* @__PURE__ */ (0, L.jsxs)("b", { children: [
-				t.finished,
-				" / ",
-				t.items.length
-			] })] })
-		]
-	});
-}
-var Ot = (e) => {
+// tokenta-check/lib/bill-advice.ts
+var Tt = (e) => {
 	let [t, n = ""] = e.replace(/^-/, "").split(".");
 	return BigInt(t + n.padEnd(12, "0")) * (e.startsWith("-") ? -1n : 1n);
-}, kt = (e) => "$" + e.replace(/^-/, ""), At = {
+}, Et = (e) => "$" + e.replace(/^-/, ""), Dt = {
 	missing: "Could you provide the token counts, unit rates, service tier and final charge for this line for the same billing period?",
 	invalid: "Could you confirm the usage categories and price units for this line, with any extra fees listed separately?",
 	labels: "Which model and service tier were used for pricing this line, and where can I find the rate card that applied on that date?",
@@ -26295,55 +26255,52 @@ var Ot = (e) => {
 	lower: "Could you confirm which credits, discounts or rounding rules reduced this line for the billing period?",
 	match: "Can you confirm whether any fees, credits or taxes for this period are billed outside the token charges?"
 };
-function jt(e, t, n) {
+function Ot(e, t) {
 	if (!e?.items?.length) return null;
-	let r = (e) => e.summary.calc.delta, i = (t) => e.items.findIndex(t), a = i((e) => r(e) === null), o = i(({ summary: e }) => e.diff || e.flags.length || e.rows.some((e) => !e.explicitCache && e.input > 0 || e.partialCache)), s = (t) => {
-		let n = -1, i = 0n;
+	let n = (e) => e.summary.calc.delta, r = (t) => e.items.findIndex(t), i = r((e) => n(e) === null), a = r(({ summary: e }) => e.diff > 0 || e.flags.length > 0 || e.rows.some((e) => !e.explicitCache && (e.input ?? 0) > 0 || e.partialCache)), o = (t) => {
+		let r = -1, i = 0n;
 		return e.items.forEach((e, a) => {
-			if (r(e) === null) return;
-			let o = Ot(r(e)) * t;
-			o > i && (n = a, i = o);
-		}), n;
-	}, c = s(1n), l = s(-1n), u = [
+			if (n(e) === null) return;
+			let o = Tt(n(e)) * t;
+			o > i && (r = a, i = o);
+		}), r;
+	}, s = o(1n), c = o(-1n), l = [
+		i,
 		a,
-		o,
+		s,
 		c,
-		l,
 		0
-	].find((e) => e >= 0), { work: d, summary: f, error: p } = e.items[u], m = d.csvLine ? "Row " + d.csvLine : "Group " + (u + 1), h = t === 1 ? 49 : 149, g, _, v, y;
-	if (a !== -1) {
-		g = m + " needs a check";
-		let e = p || f.calc.why && [
+	].find((e) => e >= 0) ?? 0, { work: u, summary: d, error: f } = e.items[l], p = u.csvLine ? "Row " + u.csvLine : "Group " + (l + 1), m = t === 1 ? 49 : 149, h, g, _, v;
+	if (i !== -1) {
+		h = p + " needs a check";
+		let e = f || d.calc.why && [
 			"mixed",
 			"invalid",
 			"unsupported"
-		].includes(f.calc.why);
-		v = e ? "invalid" : "missing", _ = p || (e ? "Check conflicting counts, labels or pricing categories before comparing this line." : "Complete the usage, required rates and invoice charge. A blank amount is unknown. Enter zero only for a confirmed zero."), y = "Complete the missing comparisons before deciding on a paid review.";
-	} else if (o !== -1) g = "Check the assumptions on " + m.toLowerCase(), v = f.diff ? "labels" : f.flags.length ? "invalid" : "split", _ = f.diff ? "The requested and returned labels differ. Confirm the billed model and its price before relying on the estimate." : f.flags.length ? "Check the response and usage details before treating this line as billable." : "Some cache counts are missing. Confirm the split before relying on the estimate.", y = "Resolve the evidence gap first. Your provider may be able to clarify it for free.";
-	else if (c < 0 && l < 0) g = "Every entered charge matches", _ = "The token counts and rates you entered explain the charges. Check separate fees or credits if the invoice total still differs.", v = "match", y = "Keep the free export for your records. There is no price difference to investigate here.";
+		].includes(d.calc.why);
+		_ = e ? "invalid" : "missing", g = f || (e ? "Check conflicting counts, labels or pricing categories before comparing this line." : "Complete the usage, required rates and invoice charge. A blank amount is unknown. Enter zero only for a confirmed zero."), v = "Complete the missing comparisons before deciding on a paid review.";
+	} else if (a !== -1) h = "Check the assumptions on " + p.toLowerCase(), _ = d.diff ? "labels" : d.flags.length ? "invalid" : "split", g = d.diff ? "The requested and returned labels differ. Confirm the billed model and its price before relying on the estimate." : d.flags.length ? "Check the response and usage details before treating this line as billable." : "Some cache counts are missing. Confirm the split before relying on the estimate.", v = "Resolve the evidence gap first. Your provider may be able to clarify it for free.";
+	else if (s < 0 && c < 0) h = "Every entered charge matches", g = "The token counts and rates you entered explain the charges. Check separate fees or credits if the invoice total still differs.", _ = "match", v = "Keep the free export for your records. There is no price difference to investigate here.";
 	else {
-		let r = c >= 0;
-		g = m + " is " + kt(f.calc.delta) + (r ? " above" : " below") + " estimate";
-		let i = n.cacheMix(f.calc);
-		v = i?.kind === "exact" ? "cache" : i?.kind === "between" ? "rounding" : i ? "other" : r ? f.write ? "split" : "other" : "lower", _ = n.mixEvidence(f.calc) || (r ? "Compare the model rate and service tier with the terms for this billing period. Look for separate fees." : "Check whether a credit, a lower rate or rounding explains the difference."), i?.kind === "exact" && i.reads === 0 && (_ = "Billing all " + n.fmt(i.total) + " cache reads at the regular input rate would explain this charge. Confirm eligibility with your provider."), r && l >= 0 && (_ += " Other lines total " + kt(e.under) + " below estimate.");
-		let a = Ot(e.over);
-		y = r ? t > 3 ? "Narrow the question to at most three models on this bill before requesting a review." : a <= 49000000000000n ? "Ask your provider first. Charges above estimate add up to " + kt(e.over) + ". A written review starts at $49." : a <= BigInt(h) * 1000000000000n ? "The $149 workbook costs at least as much as the combined positive differences. Ask your provider first or isolate one model." : "Ask your provider first. Choose a written review if you still need a documented explanation. A difference does not guarantee a refund." : "All compared lines are at or below estimate. Ask about the discount first.";
+		let n = s >= 0;
+		h = p + " is " + Et(d.calc.delta) + (n ? " above" : " below") + " estimate";
+		let r = De(d.calc);
+		_ = r?.kind === "exact" ? "cache" : r?.kind === "between" ? "rounding" : r ? "other" : n ? d.write ? "split" : "other" : "lower", g = Oe(d.calc) || (n ? "Compare the model rate and service tier with the terms for this billing period. Look for separate fees." : "Check whether a credit, a lower rate or rounding explains the difference."), r?.kind === "exact" && r.reads === 0 && (g = "Billing all " + Ae(r.total) + " cache reads at the regular input rate would explain this charge. Confirm eligibility with your provider."), n && c >= 0 && (g += " Other lines total " + Et(e.under) + " below estimate.");
+		let i = Tt(e.over);
+		v = n ? t > 3 ? "Narrow the question to at most three models on this bill before requesting a review." : i <= 49000000000000n ? "Ask your provider first. Charges above estimate add up to " + Et(e.over) + ". A written review starts at $49." : i <= BigInt(m) * 1000000000000n ? "The $149 workbook costs at least as much as the combined positive differences. Ask your provider first or isolate one model." : "Ask your provider first. Choose a written review if you still need a documented explanation. A difference does not guarantee a refund." : "All compared lines are at or below estimate. Ask about the discount first.";
 	}
 	return {
-		index: u,
-		title: g,
-		body: _,
-		topic: v,
-		question: At[v],
-		note: y
+		index: l,
+		title: h,
+		body: g,
+		topic: _,
+		question: Dt[_],
+		note: v
 	};
 }
-function Mt({ sheet: e, models: t, select: n }) {
-	let r = (0, x.useMemo)(() => jt(e, t, {
-		cacheMix: De,
-		mixEvidence: Oe,
-		fmt: Ae
-	}), [e, t]), [i, a] = (0, x.useState)(""), o = (0, x.useRef)(null), s = (0, x.useRef)(0);
+// tokenta-check/components/next-check.tsx
+function kt({ sheet: e, models: t, select: n }) {
+	let r = (0, x.useMemo)(() => Ot(e, t), [e, t]), [i, a] = (0, x.useState)(""), o = (0, x.useRef)(null), s = (0, x.useRef)(0);
 	return (0, x.useEffect)(() => (a(""), () => clearTimeout(s.current)), [r?.question]), r ? /* @__PURE__ */ (0, L.jsxs)("section", {
 		className: "tk-next",
 		"aria-labelledby": "tk-focus",
@@ -26394,7 +26351,7 @@ function Mt({ sheet: e, models: t, select: n }) {
 							let n = window.getSelection();
 							n?.removeAllRanges(), n?.addRange(t), a("Select and copy the text above");
 						}
-						clearTimeout(s.current), s.current = setTimeout(() => a(""), 3200);
+						clearTimeout(s.current), s.current = window.setTimeout(() => a(""), 3200);
 					},
 					className: "muted-button",
 					children: i || "Copy question"
@@ -26408,9 +26365,54 @@ function Mt({ sheet: e, models: t, select: n }) {
 		]
 	}) : null;
 }
-function Nt() {
+// tokenta-check/components/reconcile.tsx
+var At = (e) => (/* @__PURE__ */ new Date(e * 1e3)).toISOString().replace("T", " ").replace(/(?::00)?\.000Z$/, "");
+function jt({ groups: e, select: t }) {
+	let n = (0, x.useMemo)(() => it(e), [e]);
+	return n.length ? /* @__PURE__ */ (0, L.jsxs)("section", {
+		className: "csv-sums",
+		"aria-label": "Repeated models",
+		children: [/* @__PURE__ */ (0, L.jsxs)("div", { children: [/* @__PURE__ */ (0, L.jsx)("h2", { children: "Totals by model" }), /* @__PURE__ */ (0, L.jsx)("p", { children: "Each CSV row keeps its own prices. Select a model to inspect its first line." })] }), /* @__PURE__ */ (0, L.jsx)("div", { children: n.map((n) => /* @__PURE__ */ (0, L.jsxs)("button", {
+			type: "button",
+			onClick: () => t(e.findIndex((e) => e.csvLine === n.rows[0])),
+			children: [
+				/* @__PURE__ */ (0, L.jsxs)("span", { children: [/* @__PURE__ */ (0, L.jsx)("strong", { children: n.label }), /* @__PURE__ */ (0, L.jsxs)("small", { children: [n.lines, " invoice lines"] })] }),
+				/* @__PURE__ */ (0, L.jsxs)("span", { children: ["Charged", /* @__PURE__ */ (0, L.jsx)("b", { children: je(n.charge) })] }),
+				/* @__PURE__ */ (0, L.jsxs)("span", { children: ["Estimate", /* @__PURE__ */ (0, L.jsx)("b", { children: je(n.cost) })] }),
+				/* @__PURE__ */ (0, L.jsxs)("span", { children: ["Net", /* @__PURE__ */ (0, L.jsx)("b", { children: je(n.delta, !0) })] }),
+				/* @__PURE__ */ (0, L.jsxs)("span", { children: [n.missing ? n.missing + " incomplete" : n.above !== "0.00" && n.below !== "0.00" ? "Both directions" : "Review lines", /* @__PURE__ */ (0, L.jsx)("b", { children: n.missing ? "Check inputs" : je(n.above, !0) + " / " + je(n.below, !0) })] }),
+				/* @__PURE__ */ (0, L.jsx)(ae, {
+					size: 15,
+					"aria-hidden": "true"
+				})
+			]
+		}, n.label)) })]
+	}) : null;
+}
+function Mt({ sheet: e }) {
+	let t = e;
+	return /* @__PURE__ */ (0, L.jsxs)("section", {
+		className: "net-sheet",
+		"aria-label": "Comparison totals",
+		children: [
+			/* @__PURE__ */ (0, L.jsxs)("div", { children: [/* @__PURE__ */ (0, L.jsx)("span", { children: "Invoice total" }), /* @__PURE__ */ (0, L.jsx)("b", { children: /* @__PURE__ */ (0, L.jsx)(yt, { value: je(t.billed) }) })] }),
+			/* @__PURE__ */ (0, L.jsxs)("div", { children: [/* @__PURE__ */ (0, L.jsx)("span", { children: "Estimated cost" }), /* @__PURE__ */ (0, L.jsx)("b", { children: /* @__PURE__ */ (0, L.jsx)(yt, { value: je(t.estimated) }) })] }),
+			/* @__PURE__ */ (0, L.jsxs)("div", { children: [/* @__PURE__ */ (0, L.jsx)("span", { children: "Net difference" }), /* @__PURE__ */ (0, L.jsx)("b", { children: /* @__PURE__ */ (0, L.jsx)(yt, { value: je(t.difference, !0) }) })] }),
+			/* @__PURE__ */ (0, L.jsxs)("div", { children: [/* @__PURE__ */ (0, L.jsx)("span", { children: "Compared" }), /* @__PURE__ */ (0, L.jsxs)("b", { children: [
+				t.finished,
+				" / ",
+				t.items.length
+			] })] })
+		]
+	});
+}
+var Nt = "model,input_tokens,cache_reads,cache_writes,output_tokens,input_rate,read_rate,write_rate,output_rate,charged_usd\ndeepseek-flash,1200000000,1000000000,0,20000000,0.30,0.006,,1.20,384\ndeepseek-flash,600000000,500000000,0,10000000,0.15,0.003,,0.60,96", Pt = location.hash === "#deepseek", Ft = Pt ? Nt : Je, It = () => Pt ? nt(Nt, [], !0).map((e, t) => ({
+	...e,
+	basis: t ? "Off-peak sample" : "Peak sample"
+})) : at();
+function Lt() {
 	let { desk: e, change: t, checkSession: n, toast: r } = ft(), { t: i } = pt(), [a] = (0, x.useState)(() => ({
-		groups: at(),
+		groups: It(),
 		example: !0,
 		active: 0
 	})), o = e.batch ?? a, { groups: s, example: c } = o, l = Math.max(0, Math.min(o.active, s.length - 1)), u = (0, x.useMemo)(() => ot(s, c), [s, c]), { summary: d, work: f, error: p } = u.items[l], [m, h] = (0, x.useState)(""), [g, _] = (0, x.useState)(!1), [v, y] = (0, x.useState)(null), b = (0, x.useRef)(null), [ee, te] = (0, x.useState)(null), ne = (0, x.useRef)(null);
@@ -26451,7 +26453,7 @@ function Nt() {
 				return;
 			}
 			let r = t.trim().replace(/\r\n/g, "\n");
-			fe(n.groups, r === Je || r === Ue.trim());
+			fe(n.groups, r === Nt || r === Je || r === Ue.trim());
 		} catch (e) {
 			h(e instanceof P ? Me(i, e.code) + (e.line ? " Row " + e.line + "." : "") : e instanceof Error && e.message.length <= 145 ? e.message : "Check the file format.");
 		}
@@ -26527,7 +26529,7 @@ function Nt() {
 				onDrop: (e) => {
 					e.preventDefault(), _(!1), me(e.dataTransfer.files[0]);
 				},
-				children: [/* @__PURE__ */ (0, L.jsxs)("div", { children: [/* @__PURE__ */ (0, L.jsx)("b", { children: c ? e.batch?.edited ? "Edited example" : "Fictional example" : "Local worksheet" }), /* @__PURE__ */ (0, L.jsx)("span", { children: c ? "Replace the example with redacted data to check your bill." : "Each CSV line keeps its prices. Importing a new file replaces this worksheet." })] }), /* @__PURE__ */ (0, L.jsxs)("div", {
+				children: [/* @__PURE__ */ (0, L.jsxs)("div", { children: [/* @__PURE__ */ (0, L.jsx)("b", { children: c ? e.batch?.edited ? "Edited example" : Pt ? "Fictional DeepSeek Flash bill" : "Fictional example" : "Local worksheet" }), /* @__PURE__ */ (0, L.jsx)("span", { children: c ? Pt ? "Row 2 uses peak rates. Row 3 uses off-peak rates. Check your own billing period." : "Replace the example with redacted data to check your bill." : "Each CSV line keeps its prices. Importing a new file replaces this worksheet." })] }), /* @__PURE__ */ (0, L.jsxs)("div", {
 					className: "actions",
 					children: [
 						/* @__PURE__ */ (0, L.jsxs)("button", {
@@ -26577,13 +26579,13 @@ function Nt() {
 					}),
 					/* @__PURE__ */ (0, L.jsx)("button", {
 						type: "button",
-						onClick: () => mt("Tokenta-Example.csv", Je, "text/csv"),
+						onClick: () => mt("Tokenta-Example.csv", Ft, "text/csv"),
 						children: "Example CSV"
 					}),
 					/* @__PURE__ */ (0, L.jsxs)("button", {
 						type: "button",
 						onClick: () => {
-							T.current++, fe(at(), !0, !0);
+							T.current++, fe(It(), !0, !0);
 						},
 						children: [/* @__PURE__ */ (0, L.jsx)(ce, { size: 12 }), "Clear & reset"]
 					})
@@ -26695,14 +26697,14 @@ function Nt() {
 					" time ",
 					k.buckets === 1 ? "bucket" : "buckets"
 				] }), /* @__PURE__ */ (0, L.jsxs)("p", { children: [
-					Tt(k.start),
+					At(k.start),
 					" to ",
-					Tt(k.end),
+					At(k.end),
 					" UTC, end excluded. Use the matching invoice period. Confirm text-only usage and standard pricing. Enter the total charged for each model."
 				] })]
 			}),
-			/* @__PURE__ */ (0, L.jsx)(Dt, { sheet: u }),
-			/* @__PURE__ */ (0, L.jsx)(Mt, {
+			/* @__PURE__ */ (0, L.jsx)(Mt, { sheet: u }),
+			/* @__PURE__ */ (0, L.jsx)(kt, {
 				sheet: u,
 				models: O,
 				select: (e) => {
@@ -26712,7 +26714,7 @@ function Nt() {
 					} });
 				}
 			}),
-			/* @__PURE__ */ (0, L.jsx)(Et, {
+			/* @__PURE__ */ (0, L.jsx)(jt, {
 				groups: s,
 				select: (e) => {
 					e >= 0 && (te(e), t({ batch: {
@@ -26850,7 +26852,7 @@ function Nt() {
 							}),
 							/* @__PURE__ */ (0, L.jsxs)("a", {
 								className: "sub-link",
-								href: "https://tokenta.github.io/check/guide/",
+								href: Pt ? "https://tokenta.github.io/check/guide/#deepseek" : "https://tokenta.github.io/check/guide/",
 								target: "_blank",
 								rel: "noreferrer",
 								children: ["How the calculation works ", /* @__PURE__ */ (0, L.jsx)(w, { size: 14 })]
@@ -26879,7 +26881,7 @@ function Nt() {
 	});
 }
 // tokenta-check/tk-standalone.tsx
-function Pt() {
+function Rt() {
 	let [e, t] = (0, x.useState)(Ct), [n, r] = (0, x.useState)(""), i = (0, x.useRef)(null), a = (0, x.useRef)(0);
 	function o(e) {
 		r(e), clearTimeout(a.current), a.current = setTimeout(() => r(""), 2900);
@@ -26899,14 +26901,18 @@ function Pt() {
 			toast: o,
 			reduce: matchMedia("(prefers-reduced-motion:reduce)").matches
 		},
-		children: [/* @__PURE__ */ (0, L.jsx)(Nt, {}), /* @__PURE__ */ (0, L.jsx)("div", {
+		children: [/* @__PURE__ */ (0, L.jsx)(Lt, {}), /* @__PURE__ */ (0, L.jsx)("div", {
 			role: "status",
 			className: "notice" + (n ? " shown" : ""),
 			children: n
 		})]
 	});
 }
-(0, T.createRoot)(document.getElementById("calculator")).render(/* @__PURE__ */ (0, L.jsx)(Pt, {}));
+if (location.hash === "#deepseek") {
+	let e = document.querySelector(".single>header a");
+	e.href = "https://tokenta.github.io/check/guide/#deepseek", e.textContent = "DeepSeek example explained";
+}
+(0, T.createRoot)(document.getElementById("calculator")).render(/* @__PURE__ */ (0, L.jsx)(Rt, {}));
 </script>
 <!--
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
