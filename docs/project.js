@@ -17,7 +17,7 @@ function calculate(){
  const link=find("#receipt a"),next=new URL(link.href);
  next.searchParams.set("cache",range.value);
  if(perThousand>0n)next.searchParams.set("view","volume");else next.searchParams.delete("view");
- link.textContent=perThousand>0n?"Inspect the repeated difference ↗":"Inspect the matching amounts ↗";
+ link.textContent=perThousand>0n?"Inspect the repeated difference":"Inspect the matching amounts";
  if(on)next.searchParams.delete("regular");else next.searchParams.set("regular","1");
  link.href=next.href;
 }

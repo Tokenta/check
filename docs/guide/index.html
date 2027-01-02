@@ -38,13 +38,13 @@
 </head>
 <body>
 <a class="skip" href="#example">Skip to example</a>
-<header><nav class="bound"><a class="logo" href="../" aria-label="Tokenta Check"><img src="../logo.svg" width="146" height="25" alt="Tokenta"></a><a href="#example">Example</a><a href="#evidence">Checklist</a><a href="#terms">Policy</a><a class="header-link" href="https://github.com/Tokenta/check">GitHub ↗</a></nav></header>
+<header><nav class="bound"><a class="logo" href="../" aria-label="Tokenta Check"><img src="../logo.svg" width="146" height="25" alt="Tokenta"></a><a href="#example">Example</a><a href="#evidence">Checklist</a><a href="#terms">Policy</a><a class="header-link" href="https://github.com/Tokenta/check">GitHub</a></nav></header>
 <main class="bound guide">
 <section class="feature">
  <div class="paper"><div class="tag">Field guide &nbsp; / &nbsp; 01 &nbsp; · &nbsp; API billing</div>
   <h1>One bill.<br><i>Two questions.</i></h1>
   <p class="dek">A bill that is $11.85 above your estimate can hide a $12.00 difference on one model and a $0.15 difference in the other direction. Start with the individual lines.</p>
-  <div class="actions"><a class="primary" href="https://github.com/Tokenta/check/releases/download/v2.0.0/Tokenta-Batch-Sample.xlsx">Get the workbook ↓</a><a href="#example">See the math ↓</a></div>
+  <div class="actions"><a class="primary" href="https://github.com/Tokenta/check/releases/download/v2.0.0/Tokenta-Batch-Sample.xlsx">Get the workbook ↓</a><a href="../reconcile/">Open free worksheet</a><a href="#example">See the math ↓</a></div>
  </div>
  <figure aria-label="Fictional three-model invoice in USD">
  <div class="glass"><div class="slip"><div class="strip"><b>TK</b> EXAMPLE &nbsp; / &nbsp; 03</div>
@@ -70,7 +70,7 @@
  <article id="meridian"><small>Meridian Mini &nbsp; / &nbsp; matching line</small><h3>Do the stated rates reproduce this line?</h3><p>The ordinary input, cache and output terms sum to the billed amount. This check only covers the quantities and rates supplied.</p><code id="meridianMath">8 × $0.40 + 1 × $1.60 = $4.80</code></article>
  <article id="horizon"><small>Horizon Code &nbsp; / &nbsp; lower charge</small><h3>Was there an adjustment?</h3><p>The billed total is below the estimate. Ask about discounts, credits or rounding. Preserve the negative sign when preparing the provider ticket.</p><code id="horizonMath">2.5 × $3 + 0.5 × $0.30 + 0.25 × $15 = $11.40</code></article>
  </div>
- <div class="actions"><a class="primary" href="https://tokenta-check.toni-adreal-5851.chatgpt.site/terminal/reconcile?src=github">Open the free example ↗</a><a href="https://github.com/Tokenta/check/releases/download/v2.0.0/Tokenta-Batch-Sample.pdf">Read the sample PDF ↗</a></div>
+ <div class="actions"><a class="primary" href="../reconcile/">Open the free example</a><a href="https://github.com/Tokenta/check/releases/download/v2.0.0/Tokenta-Batch-Sample.pdf">Read the sample PDF</a></div>
 </section>
 <section id="cache-reads-and-writes" class="chapter">
  <div class="label">Debugging &nbsp; / &nbsp; OpenRouter usage <span>Test data</span></div>
@@ -84,7 +84,7 @@
   <p><b>Output &nbsp; $0.004</b><br>500 × $8 per million</p>
  </div>
  <p><b>The expected total is $0.016.</b> If you get $0.034, check whether you priced all 10,000 tokens at the regular rate before adding both cache lines again. If the numbers match here but differ on a real bill, check the actual tier, effective date, write lifetime and any separate fees. All rates above are illustrative.</p>
- <div class="actions"><a class="primary" href="read-write.json" download>Download test JSON ↓</a><a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/check?src=github">Inspect a response ↗</a></div>
+ <div class="actions"><a class="primary" href="read-write.json" download>Download test JSON ↓</a><a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/check?src=github">Inspect a response</a></div>
  <p>Have an input-only line with no writes? <a href="../cache-bill/">Estimate the share of eligible cache reads</a> without uploading your records.</p>
 </section>
 <section id="changes" class="chapter"><div class="label">02 &nbsp; / &nbsp; Compare two bills <span>Worked example</span></div>
@@ -93,7 +93,7 @@
  <p>Have two separate exports? <a href="../Tokenta-Compare.html">Match the columns offline</a> or <a href="../Tokenta-Compare.html" download>download the one-file tool</a>. Choose the model and charge columns in each file. Check repeated labels, missing models and totals before saving.</p>
  <p>Paste three columns from a spreadsheet. Use the model label, earlier spend in USD and later spend in USD. Check that both totals match the same billing scope before you draw a conclusion.</p>
  <p>If you have usage and rates, compare the two itemized statements. Separate volume, price and cache effects. Ask your provider about any amount left unexplained. A difference alone cannot establish a billing error.</p>
- <div class="actions"><a class="primary" href="https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=models&amp;src=github">Try the $600 example ↗</a><a class="text-link" href="https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=lines&amp;src=github">Compare itemized bills ↗</a></div>
+ <div class="actions"><a class="primary" href="https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=models&amp;src=github">Try the $600 example</a><a class="text-link" href="https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=lines&amp;src=github">Compare itemized bills</a></div>
 </section>
 <section id="evidence" class="chapter"><div class="label">03 &nbsp; / &nbsp; Prepare the evidence <span>Print or save</span></div>
 <h2>What belongs in a support request?</h2>
@@ -105,7 +105,7 @@
 <label><input type="checkbox"><span><b>Charge and exclusions</b>Separate routing fees, retries, taxes, non-text units, credits and rounding from token charges.</span></label>
 <label><input type="checkbox"><span><b>Separate questions</b>Ask the provider about the positive and negative lines individually. A residual alone cannot establish overbilling or model substitution.</span></label>
 </div>
-<div class="actions"><button type="button" class="primary" id="print">Print the checklist</button><a href="../#example">Explore cache pricing ↗</a></div>
+<div class="actions"><button type="button" class="primary" id="print">Print the checklist</button><a href="../#example">Explore cache pricing</a></div>
 </section>
 <section class="chapter" id="terms"><div class="label">04 &nbsp; / &nbsp; Support policy <span>Tokenta Check</span></div>
 <h2>Written reviews &amp; refunds</h2>
@@ -114,6 +114,6 @@
 <p>These reviews cover usage records you are authorized to share. We cannot establish the identity of a remote model or guarantee a refund from your provider. Never pay through a wallet deposit or send card details by email.</p>
 </section>
 </main>
-<footer class="bound"><span>Tokenta Check</span><a href="../">Free calculator</a><a href="../cache-bill/">Check the monthly discount</a><a href="https://github.com/Tokenta/check">View source ↗</a><a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/privacy?src=github">Privacy ↗</a></footer>
+<footer class="bound"><span>Tokenta Check</span><a href="../">Free calculator</a><a href="../cache-bill/">Check the monthly discount</a><a href="https://github.com/Tokenta/check">View source</a><a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/privacy?src=github">Privacy</a></footer>
 </body>
 </html>

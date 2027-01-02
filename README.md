@@ -2,6 +2,8 @@
 
 [![Tokenta Terminal, a silver marble mark on a charcoal background](docs/cover.jpg)](https://tokenta-check.toni-adreal-5851.chatgpt.site/check?example=billing&src=github)
 
+[Open the free reconciliation worksheet](https://tokenta.github.io/check/reconcile/) for up to 200 redacted CSV, JSON or JSONL records. It works in a single file and keeps your inputs in your browser. [Save it for offline use](docs/reconcile/index.html).
+
 **Did the cache discount show up on your bill?** [Check a monthly input line](https://tokenta.github.io/check/cache-bill/) in your browser. The example shows how a $620 charge compares with a $480 estimate, what share of reads would fit, and which question to ask. Save [the HTML file](docs/cache-bill/index.html) to run it offline. No inputs leave your device.
 
 **Should 8,000 cache reads get a discount?** Run the same 10,000-token request with two rates. Then check your own bill locally.

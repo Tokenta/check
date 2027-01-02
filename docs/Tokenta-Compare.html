@@ -67,14 +67,14 @@ footer{padding-block:28px 40px}#result small{display:block}
 <label id="missingWrap" hidden style="display:none"><input type="checkbox" id="missing">I checked both exports. A missing model had zero spend in that period.</label>
 <label><input id="check" type="checkbox">I checked the columns, billing scope and periods. Both files contain USD charges.</label>
 </fieldset>
-<div class="row"><button class="primary" id="compare">Compare periods &nbsp; ↗</button><span id="mode" class="tag"></span></div>
+<div class="row"><button class="primary" id="compare">Compare periods &nbsp;</button><span id="mode" class="tag"></span></div>
 <div aria-live="polite" id="state">Load the example or choose both exports.</div>
 <section id="result" hidden aria-labelledby="headline" tabindex="-1">
 <div id="source" class="tag"></div><h2 id="headline"></h2><p id="totalLine"></p>
 <p id="reason"></p><div id="moves"></div>
 <small id="notes"></small>
 <details id="full"><summary>Inspect every model</summary><table><thead><tr><th>Model</th><th>Earlier</th><th>Later</th><th>Change</th></tr></thead><tbody id="rows"></tbody></table></details>
-<div class="actions"><button class="primary" id="save">Save three-column CSV</button><button id="print">Print / PDF</button><a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=models&amp;src=github" target="_blank" rel="noopener noreferrer">Open Terminal ↗</a></div>
+<div class="actions"><button class="primary" id="save">Save three-column CSV</button><button id="print">Print / PDF</button><a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=models&amp;src=github" target="_blank" rel="noopener noreferrer">Open Terminal</a></div>
 <small>Verify both totals against the source. To continue, paste the saved file into By model. Opening Terminal does not transfer your data. Differences alone cannot prove a billing error.</small>
 </section>
 <details><summary>What can I compare?</summary>
@@ -82,7 +82,7 @@ footer{padding-block:28px 40px}#result small{display:block}
 <p>Labels are case-sensitive. Totals use fixed decimal arithmetic. Check model renames, duplicate exports and missing usage before treating an absent row as zero. Spend alone cannot show whether prices or usage changed.</p>
 <p>Save this HTML file to work offline. Files are processed in this tab with no analytics or remote processing. Clear both when done. Keep exported and printed files private.</p>
 </details></main>
-<footer><span>TOKENTA &nbsp; / &nbsp; USD only</span><a href="https://tokenta.github.io/check/guide/#changes" rel="noopener noreferrer">Billing guide ↗</a></footer>
+<footer><span>TOKENTA &nbsp; / &nbsp; USD only</span><a href="https://tokenta.github.io/check/guide/#changes" rel="noopener noreferrer">Billing guide</a></footer>
 <script>
 'use strict';
 const $=x=>document.getElementById(x);
