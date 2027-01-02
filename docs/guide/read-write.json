@@ -1,0 +1,12 @@
+{
+  "model": "demo-text",
+  "usage": {
+    "prompt_tokens": 10000,
+    "prompt_tokens_details": {
+      "cached_tokens": 8000,
+      "cache_write_tokens": 1000
+    },
+    "completion_tokens": 500,
+    "total_tokens": 10500
+  }
+}

@@ -22,6 +22,14 @@ Save `Tokenta-Check.html`, open it in a recent browser and choose **Load example
 
 For a private check, remove credentials, account and request IDs, prompts and replies before use. Keep only usage, public model labels and the correct price for the same billing period. Enter rates in USD per million tokens. Leave a charge blank if you don't have it. Enter 0 for a known zero.
 
+## Check cache reads and writes together
+
+[Download the test record and see the four components](https://tokenta.github.io/check/guide/#cache-reads-and-writes). Run this command in the repository. The expected total is $0.016 at illustrative rates. The file contains fictional counts.
+
+```sh
+node check.mjs docs/guide/read-write.json --input 2 --read 0.50 --write 6 --output 8 --billed 0.016 --json
+```
+
 ## Worked example
 
 | Text tokens | Count | USD per million | Cost |
@@ -96,7 +104,7 @@ node build.mjs
 
 The builder combines `check.mjs`, `src/sheet.html` and `docs/logo.svg` into the two identical HTML files.
 
-[Watch the 40-second film with captions](https://tokenta.github.io/check/#film) · [Download English captions](docs/en.vtt)
+[Watch the 22-second film with captions](https://tokenta.github.io/check/#film) · [Download English captions](docs/en.vtt)
 
 For a bug, include a minimal fictional example, expected result and browser or Node version. Keep real logs and billing records out of public issues.
 
