@@ -44,7 +44,7 @@
  <div class="paper"><div class="tag">Field guide &nbsp; / &nbsp; 01 &nbsp; · &nbsp; API billing</div>
   <h1>One bill.<br><i>Two questions.</i></h1>
   <p class="dek">A bill that is $11.85 above your estimate can hide a $12.00 difference on one model and a $0.15 difference in the other direction. Start with the individual lines.</p>
-  <div class="actions"><a class="primary" href="https://github.com/Tokenta/check/releases/download/v2.0.0/Tokenta-Batch-Sample.xlsx">Get the workbook ↓</a><a href="../reconcile/">Open free worksheet</a><a href="#example">See the math ↓</a></div>
+  <div class="actions"><a class="primary" href="https://github.com/Tokenta/check/releases/download/v2.0.0/Tokenta-Batch-Sample.xlsx">Get the workbook ↓</a><a href="../reconcile/">Open free worksheet</a><a href="https://tokenta.space/media/Tokenta-API-Bill.pdf">Read the six-page example</a><a href="#example">See the math ↓</a></div>
  </div>
  <figure aria-label="Fictional three-model invoice in USD">
  <div class="glass"><div class="slip"><div class="strip"><b>TK</b> EXAMPLE &nbsp; / &nbsp; 03</div>
@@ -84,7 +84,7 @@
   <p><b>Output &nbsp; $0.004</b><br>500 × $8 per million</p>
  </div>
  <p><b>The expected total is $0.016.</b> If you get $0.034, check whether you priced all 10,000 tokens at the regular rate before adding both cache lines again. If the numbers match here but differ on a real bill, check the actual tier, effective date, write lifetime and any separate fees. All rates above are illustrative.</p>
- <div class="actions"><a class="primary" href="read-write.json" download>Download test JSON ↓</a><a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/check?src=github">Inspect a response</a></div>
+ <div class="actions"><a class="primary" href="read-write.json" download>Download test JSON ↓</a><a href="https://terminal.tokenta.space/check?src=github">Inspect a response</a></div>
  <p>Have an input-only line with no writes? <a href="../cache-bill/">Estimate the share of eligible cache reads</a> without uploading your records.</p>
 </section>
 <section id="deepseek" class="chapter">
@@ -99,7 +99,7 @@
  </div>
  <p><b>Check the usage export.</b> The two <a href="https://api-docs.deepseek.com/guides/kv_cache/" rel="noreferrer">DeepSeek cache fields</a> <code>prompt_cache_hit_tokens</code> and <code>prompt_cache_miss_tokens</code> should add up to <code>prompt_tokens</code>. If your library also reports the same reads as <code>cached_tokens</code>, count them once. Split periods before applying rates.</p>
  <p><b>Ask your provider</b><br>Which cache reads qualified in each pricing window, and which rates or other charges were applied?</p>
- <p>The $367.50 gap is a scenario. It does not establish an overcharge or a refund. If your records still disagree, <a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/review?src=github" rel="noreferrer">see the $49 written review for one model</a>. We agree on scope and timing before invoicing. Keep keys, account details and logs private.</p>
+ <p>The $367.50 gap is a scenario. It does not establish an overcharge or a refund. If your records still disagree, <a href="https://tokenta.space/review?src=github" rel="noreferrer">see the $49 written review for one model</a>. We agree on scope and timing before invoicing. Keep keys, account details and logs private.</p>
 </section>
 <section id="changes" class="chapter"><div class="label">02 &nbsp; / &nbsp; Compare two bills <span>Worked example</span></div>
  <h2>Which model drove a $600 increase?</h2>
@@ -107,7 +107,7 @@
  <p>Have two separate exports? <a href="../Tokenta-Compare.html">Match the columns offline</a> or <a href="../Tokenta-Compare.html" download>download the one-file tool</a>. Choose the model and charge columns in each file. Check repeated labels, missing models and totals before saving.</p>
  <p>Paste three columns from a spreadsheet. Use the model label, earlier spend in USD and later spend in USD. Check that both totals match the same billing scope before you draw a conclusion.</p>
  <p>If you have usage and rates, compare the two itemized statements. Separate volume, price and cache effects. Ask your provider about any amount left unexplained. A difference alone cannot establish a billing error.</p>
- <div class="actions"><a class="primary" href="https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=models&amp;src=github">Try the $600 example</a><a class="text-link" href="https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=lines&amp;src=github">Compare itemized bills</a></div>
+ <div class="actions"><a class="primary" href="https://tokenta.space/spend-change?view=models&amp;src=github">Try the $600 example</a><a class="text-link" href="https://tokenta.space/spend-change?view=lines&amp;src=github">Compare itemized bills</a></div>
 </section>
 <section id="evidence" class="chapter"><div class="label">03 &nbsp; / &nbsp; Prepare the evidence <span>Print or save</span></div>
 <h2>What belongs in a support request?</h2>
@@ -123,11 +123,11 @@
 </section>
 <section class="chapter" id="terms"><div class="label">04 &nbsp; / &nbsp; Support policy <span>Tokenta Check</span></div>
 <h2>Written reviews &amp; refunds</h2>
-<p>The calculator, examples and exports are free. For optional human review, a single endpoint and model costs $49 USD. One bill for up to three models costs $149 USD and includes a reconciliation workbook. Both are one-time services. See the <a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/review?src=github">review details</a>.</p>
+<p>The calculator, examples and exports are free. For optional human review, a single endpoint and model costs $49 USD. One bill for up to three models costs $149 USD and includes a reconciliation workbook. Both are one-time services. See the <a href="https://tokenta.space/review?src=github">review details</a>.</p>
 <p class="policy">Before you pay, we agree by email on the records to review, the deliverables, the total in USD and the delivery date. You can cancel for a full refund before work starts. We confirm by email when work begins. If we cannot deliver by the agreed date, you may choose a new date or a full refund. If the report misses an agreed item, we will correct it at no charge or refund the undelivered portion. These are digital services. No physical return is needed. Email team@tokenta.space with your reference. Approved refunds go back through the original payment method. Your statutory rights are unaffected.</p>
 <p>These reviews cover usage records you are authorized to share. We cannot establish the identity of a remote model or guarantee a refund from your provider. Never pay through a wallet deposit or send card details by email.</p>
 </section>
 </main>
-<footer class="bound"><span>Tokenta Check</span><a href="../">Free calculator</a><a href="../cache-bill/">Check the monthly discount</a><a href="https://github.com/Tokenta/check">View source</a><a href="https://tokenta-check.toni-adreal-5851.chatgpt.site/privacy?src=github">Privacy</a></footer>
+<footer class="bound"><span>Tokenta Check</span><a href="../">Free calculator</a><a href="../cache-bill/">Check the monthly discount</a><a href="https://github.com/Tokenta/check">View source</a><a href="https://tokenta.space/privacy?src=github">Privacy</a></footer>
 </body>
 </html>

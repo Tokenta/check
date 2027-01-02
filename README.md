@@ -1,8 +1,10 @@
 # Tokenta Check
 
+[Open Tokenta Terminal](https://terminal.tokenta.space/terminal/reconcile?src=github) · [Read the six-page bill example](https://tokenta.space/media/Tokenta-API-Bill.pdf) · [Request a written review](https://tokenta.space/review?src=github)
+
 **DeepSeek Flash billing.** [Check a fictional two-line bill](https://tokenta.github.io/check/guide/#deepseek) with different peak and off-peak prices. [Open the example directly](https://tokenta.github.io/check/reconcile/#deepseek) or [download the CSV](docs/guide/deepseek-example.csv). Verify your own rate card for the period.
 
-[![Tokenta Terminal, a silver marble mark on a charcoal background](docs/cover.jpg)](https://tokenta-check.toni-adreal-5851.chatgpt.site/check?example=billing&src=github)
+[![Tokenta Terminal, a silver marble mark on a charcoal background](docs/cover.jpg)](https://terminal.tokenta.space/check?example=billing&src=github)
 
 [Open the free reconciliation worksheet](https://tokenta.github.io/check/reconcile/) for up to 200 redacted CSV, JSON or JSONL records. It works in a single file and keeps your inputs in your browser. [Save it for offline use](docs/reconcile/index.html).
 
@@ -10,15 +12,15 @@
 
 **Should 8,000 cache reads get a discount?** Run the same 10,000-token request with two rates. Then check your own bill locally.
 
-[Interactive example](https://tokenta.github.io/check/#example) · [Open the offline calculator](https://tokenta.github.io/check/Tokenta-Check.html) · [Download HTML](https://github.com/Tokenta/check/releases/latest/download/Tokenta-Check.html) · [Terminal](https://tokenta-check.toni-adreal-5851.chatgpt.site/terminal?src=github)
+[Interactive example](https://tokenta.github.io/check/#example) · [Open the offline calculator](https://tokenta.github.io/check/Tokenta-Check.html) · [Download HTML](https://github.com/Tokenta/check/releases/latest/download/Tokenta-Check.html) · [Terminal](https://terminal.tokenta.space/terminal?src=github)
 
 ## Why did the bill go up?
 
-[Download two example bills and both offline tools](https://github.com/Tokenta/check/releases/download/v2.2.0/Tokenta-Starter.zip) · [Watch the 22-second demo](https://tokenta-check.toni-adreal-5851.chatgpt.site/?src=github)
+[Download two example bills and both offline tools](https://github.com/Tokenta/check/releases/download/v2.2.0/Tokenta-Starter.zip) · [Watch the 22-second demo](https://tokenta.space/?src=github)
 
 [Match two CSV or TSV exports by model](https://tokenta.github.io/check/Tokenta-Compare.html). [Save the single HTML file](https://github.com/Tokenta/check/releases/download/v2.2.0/Tokenta-Compare.html) to work offline. Select the two relevant columns in each file. Confirm missing and repeated labels before aggregating. Export the comparison to CSV or print a copy. Model labels and dollar values stay in the tab.
 
-[Compare two billing periods](<https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=models&src=github>) in the free web tool. Paste model names and two USD totals per model. In the example, a $680 increase and an $80 decrease explain a $600 rise. [Compare itemized bills](<https://tokenta-check.toni-adreal-5851.chatgpt.site/spend-change?view=lines&src=github>) to separate rate and usage changes from the remaining difference. The comparison runs locally in your browser.
+[Compare two billing periods](<https://tokenta.space/spend-change?view=models&src=github>) in the free web tool. Paste model names and two USD totals per model. In the example, a $680 increase and an $80 decrease explain a $600 rise. [Compare itemized bills](<https://tokenta.space/spend-change?view=lines&src=github>) to separate rate and usage changes from the remaining difference. The comparison runs locally in your browser.
 
 ## Use the calculator
 
@@ -45,9 +47,9 @@ node check.mjs docs/guide/read-write.json --input 2 --read 0.50 --write 6 --outp
 
 At the full input rate this example costs $0.024. The difference of $0.012 is the amount to ask about. A discount can depend on eligibility, the provider's billing policy or the service tier. These fictional rates and amounts illustrate the arithmetic.
 
-A $0.012 difference per call would add up to $12 at 1,000 identical calls. [Change the call count in Terminal](https://tokenta-check.toni-adreal-5851.chatgpt.site/check?example=billing&view=volume&src=github) to test the scale. Check the actual billing period and cache rules before drawing any conclusion about a charge.
+A $0.012 difference per call would add up to $12 at 1,000 identical calls. [Change the call count in Terminal](https://terminal.tokenta.space/check?example=billing&view=volume&src=github) to test the scale. Check the actual billing period and cache rules before drawing any conclusion about a charge.
 
-[Run the numbers in Terminal](https://tokenta-check.toni-adreal-5851.chatgpt.site/check?example=billing&src=github) · [Try a three-model reconciliation](https://tokenta-check.toni-adreal-5851.chatgpt.site/terminal/reconcile?src=github) · [Read the method](https://tokenta-check.toni-adreal-5851.chatgpt.site/method?src=github)
+[Run the numbers in Terminal](https://terminal.tokenta.space/check?example=billing&src=github) · [Try a three-model reconciliation](https://terminal.tokenta.space/terminal/reconcile?src=github) · [Read the method](https://tokenta.space/method?src=github)
 
 ## Command line
 
@@ -70,7 +72,7 @@ node check.mjs --example --billed 0.018
 
 With the example rates, pricing 4,000 of 8,000 reads at the cache rate would give $0.018. This is a hypothesis. The provider must confirm the actual applied rate. The JSON export keeps the reported counts and estimate separate from `cacheScenario`. A non-integer solution reports its two neighbors. If the total is beyond both endpoints, look for fees or differences in the pricing period.
 
-For a planned workload, the [prompt cache calculator](https://tokenta-check.toni-adreal-5851.chatgpt.site/cache-pricing?src=github) shows the first read count that pays for the write premium and storage costs.
+For a planned workload, the [prompt cache calculator](https://tokenta.space/cache-pricing?src=github) shows the first read count that pays for the write premium and storage costs.
 
 ### Cache writes on compatible gateways
 
@@ -93,7 +95,7 @@ Here 7,500 regular tokens cost $0.015, 2,500 writes cost $0.015 and 500 output t
 
 The offline edition accepts a single JSON object, a JSON array or JSONL, with a maximum of 200 records and 1 MiB. Use final counts from one model and one format per file. A batch requires matching explicit model labels. Rates support six decimal places and charges support twelve. Integer arithmetic is used until display. Unreported cache categories are estimated at zero. Verify missing fields at the source.
 
-Split durations, special tiers, server tools, multimedia, streaming fragments, taxes, minimum charges, credits, retries and routing fees need separate review. A returned label cannot prove which upstream model ran. The browser-based [Terminal](https://tokenta-check.toni-adreal-5851.chatgpt.site/terminal?src=github) also handles multi-model bills, price references and a local report assistant.
+Split durations, special tiers, server tools, multimedia, streaming fragments, taxes, minimum charges, credits, retries and routing fees need separate review. A returned label cannot prove which upstream model ran. The browser-based [Terminal](https://terminal.tokenta.space/terminal?src=github) also handles multi-model bills, price references and a local report assistant.
 
 ### Provider documentation
 
